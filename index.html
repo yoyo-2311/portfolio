@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#070b12" name="theme-color"/>
+<meta content="Youssef Sameh Samir — Mechatronics Engineering student focused on robotics software, ROS 2, embedded systems and intelligent machines." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="Youssef Sameh Samir | Robotics &amp; Embedded Systems" property="og:title"/>
+<meta content="Engineering portfolio — robotics, ROS 2, embedded systems, autonomous machines and selected projects." property="og:description"/>
+
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Youssef Sameh Samir" name="author"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>Youssef Sameh Samir | Robotics &amp; Embedded Systems</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#070b12;--surface:#0d1521;--surface2:#111d2b;--text:#eff6ff;--muted:#98a9bd;--cyan:#61e7e4;--blue:#7c9fff;--line:rgba(180,211,238,.14);--max:1220px;--ease:cubic-bezier(.22,.75,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 70% 5%,rgba(48,107,153,.18),transparent 34%),linear-gradient(rgba(115,165,205,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(115,165,205,.035) 1px,transparent 1px);background-size:auto,54px 54px,54px 54px}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono,.eyebrow,.micro,.tag,.nav a,.section-index{font-family:"DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+#progress{position:fixed;z-index:100;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 16px var(--cyan)}
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;background:rgba(7,11,18,.73);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transition:background .3s}.nav.scrolled{background:rgba(7,11,18,.94)}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:18px;font-weight:800;letter-spacing:-.06em}.brand i{font-style:normal;color:var(--cyan)}.navlinks{display:flex;gap:24px}.navlinks a{font-size:10px;color:#9caec2;transition:color .25s}.navlinks a:hover,.navlinks a.active{color:var(--cyan)}.nav-cta{font-size:10px;padding:10px 14px;border:1px solid rgba(97,231,228,.4);border-radius:3px;color:var(--cyan)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 10px}
+.hero{min-height:100svh;padding:130px 0 70px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:30px;position:relative}
+.eyebrow{font-size:10px;color:var(--cyan);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(54px,7vw,96px);letter-spacing:-.085em;line-height:.94;margin:25px 0 25px;font-weight:800}h1 .stroke{color:transparent;-webkit-text-stroke:1px rgba(236,247,255,.78)}h1 .cyan{color:var(--cyan)}
+.hero-copy{font-size:15px;max-width:590px;color:#a9b9cc}.hero-copy strong{color:var(--text)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border-radius:3px;font-size:10px;font-weight:800;letter-spacing:.07em;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}.btn-primary{background:var(--cyan);color:#061016}.btn-primary:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(97,231,228,.2)}.btn-ghost{border:1px solid var(--line);color:var(--text)}.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.hero-meta{display:flex;gap:30px;margin-top:42px;padding-top:21px;border-top:1px solid var(--line);max-width:540px}.metric strong{display:block;font-size:22px;letter-spacing:-.06em}.metric span{font:9px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+#robot-stage{height:min(650px,75vh);min-height:420px;position:relative;cursor:grab;touch-action:pan-y}.stage-hint{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#7890a9;font:9px "DM Mono",monospace;letter-spacing:.14em}.stage-label{position:absolute;top:13%;left:2%;color:#8ca8c2;font:9px "DM Mono",monospace;line-height:2}.stage-label b{color:var(--cyan);font-weight:400}.stage-coordinate{position:absolute;right:3%;top:24%;color:#7792ad;font:9px "DM Mono",monospace;writing-mode:vertical-rl}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:9px "DM Mono",monospace;color:#7890a9;letter-spacing:.2em}.scroll-cue:after{content:"";display:block;width:1px;height:28px;background:linear-gradient(var(--cyan),transparent);margin:9px auto 0;animation:drop 1.6s infinite}@keyframes drop{50%{transform:translateY(7px);opacity:.4}}
+section{padding:110px 0;border-top:1px solid var(--line);position:relative}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px}.section-head h2{font-size:clamp(34px,4.5vw,58px);line-height:1.02;letter-spacing:-.075em;margin:12px 0 0}.section-note{max-width:360px;color:var(--muted);font-size:12px}.section-index{font-size:10px;color:#627d99}
+.about-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:58px;align-items:center}.portrait-frame{position:relative;max-width:390px}.portrait-frame:before{content:"";position:absolute;inset:18px -16px -16px 18px;border:1px solid rgba(97,231,228,.45);border-radius:5px}.portrait-frame img{display:block;width:100%;height:470px;object-fit:cover;object-position:center 19%;border-radius:4px;position:relative;filter:saturate(.88)}.portrait-stamp{position:absolute;right:-25px;bottom:25px;background:#0b1723;border:1px solid var(--line);padding:12px 15px;font:9px "DM Mono",monospace;color:var(--cyan);letter-spacing:.08em}
+.about-copy{color:#aab9ca;font-size:14px}.about-copy strong{color:var(--text)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}.fact{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:4px}.fact small{display:block;color:#7f95ac;font:9px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.12em}.fact b{font-size:12px}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{padding:22px 20px;background:linear-gradient(145deg,#101c2b,#0a121d);border:1px solid var(--line);min-height:180px;transition:transform .35s var(--ease),border-color .35s}.skill:hover{transform:translateY(-7px);border-color:rgba(97,231,228,.4)}.skill .symbol{font-size:22px;color:var(--cyan)}.skill h3{font-size:15px;margin:14px 0 7px}.skill p{font-size:11px;color:var(--muted);margin:0}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{background:transparent;border:1px solid var(--line);color:#91a4ba;padding:8px 12px;border-radius:2px;font:9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.25s}.filter.active,.filter:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(97,231,228,.05)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.project{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,opacity .35s}.project:hover{transform:translateY(-6px);border-color:rgba(97,231,228,.4)}.project[hidden]{display:none}.project-media{height:255px;position:relative;overflow:hidden;background:linear-gradient(135deg,#142b40,#09121e)}.project-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .4s}.project:hover .project-media img{transform:scale(1.045);filter:saturate(1.12)}.project-media .no-photo{height:100%;display:grid;place-items:center;color:var(--cyan);font:10px "DM Mono",monospace;letter-spacing:.2em;background:radial-gradient(circle at 50% 50%,rgba(97,231,228,.16),transparent 52%),linear-gradient(145deg,#14283a,#09121d)}.project-media:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(4,9,15,.78));pointer-events:none}.project-media .media-tag{position:absolute;z-index:1;top:14px;left:14px;background:rgba(4,10,16,.8);border:1px solid rgba(255,255,255,.15);padding:6px 8px;font:8px "DM Mono",monospace;color:#d8e8f4;letter-spacing:.12em}.project-content{padding:21px}.project-top{display:flex;justify-content:space-between;gap:12px}.tag{font-size:8px;color:var(--cyan)}.project h3{font-size:19px;letter-spacing:-.04em;margin:8px 0}.project p{font-size:11px;color:var(--muted);margin:0 0 15px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:8px "DM Mono",monospace;color:#b4c5d7;border:1px solid var(--line);padding:5px 7px}
+.video-panel{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.video-card{border:1px solid var(--line);background:var(--surface);padding:12px}.video-card video{width:100%;display:block;max-height:330px;background:#000}.video-card h3{font-size:13px;margin:12px 0 3px}.video-card p{font-size:10px;color:var(--muted);margin:0}
+.timeline{border-top:1px solid var(--line)}.timeline-item{display:grid;grid-template-columns:190px 1fr;gap:25px;padding:25px 0;border-bottom:1px solid var(--line)}.timeline-date{font:10px "DM Mono",monospace;color:var(--cyan);text-transform:uppercase}.timeline-item h3{font-size:17px;margin:0}.timeline-item .role{font-size:11px;color:#c1d0df;margin:3px 0 9px}.timeline-item p{font-size:11px;color:var(--muted);margin:0;max-width:850px}.pill{display:inline-block;margin-top:10px;border:1px solid rgba(124,159,255,.3);color:#a9c1ff;padding:4px 7px;font:8px "DM Mono",monospace;text-transform:uppercase}
+.award-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.award{display:grid;grid-template-columns:145px 1fr;gap:18px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line)}.award img{width:145px;height:125px;object-fit:cover}.award h3{font-size:14px;margin:0 0 5px}.award p{font-size:10px;color:var(--muted);margin:0}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-auto-rows:210px;gap:12px}.gallery button{border:1px solid var(--line);padding:0;overflow:hidden;background:var(--surface);position:relative;cursor:zoom-in}.gallery button:first-child{grid-row:span 2}.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}.gallery button:hover img{transform:scale(1.06)}.gallery .caption{position:absolute;left:0;right:0;bottom:0;padding:30px 13px 12px;text-align:left;font-size:10px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.contact-box{padding:42px;border:1px solid rgba(97,231,228,.27);background:radial-gradient(ellipse at 100% 0%,rgba(97,231,228,.11),transparent 42%),var(--surface);display:flex;justify-content:space-between;align-items:center;gap:25px}.contact-box h2{font-size:clamp(34px,4vw,54px);line-height:1;letter-spacing:-.075em;margin:12px 0}.contact-box p{font-size:12px;color:var(--muted);max-width:480px}.contact-actions{display:flex;gap:9px;flex-wrap:wrap}.footer{padding:25px 0;display:flex;justify-content:space-between;gap:14px;color:#6e849c;font:9px "DM Mono",monospace}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}.project.reveal{transition:opacity .7s,transform .45s var(--ease),border-color .3s}
+.lightbox{position:fixed;z-index:90;inset:0;background:rgba(1,4,9,.94);display:none;place-items:center;padding:30px}.lightbox.open{display:grid;animation:fadeIn .25s}.lightbox img{max-width:94vw;max-height:86vh;object-fit:contain}.lightbox button{position:absolute;right:25px;top:20px;border:1px solid var(--line);background:#0b1521;color:white;padding:10px 14px;cursor:pointer}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* section-to-section transition polish */
+section .section-head,.section-body{will-change:transform,opacity}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:120px}.hero-copy-wrap{max-width:750px}#robot-stage{height:480px;grid-row:2}.hero{gap:0}.about-grid{grid-template-columns:.8fr 1.2fr;gap:32px}.skill-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:13px}.navlinks a{font-size:9px}}
+@media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav-inner{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#09111c;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column}.navlinks.open{display:flex}.navlinks a{font-size:11px}.menu-btn{display:block}.nav-cta{display:none}.hero{padding-top:100px}.hero-meta{gap:18px}.metric strong{font-size:18px}#robot-stage{height:390px;min-height:350px}.section-head{display:block}.section-note{margin-top:13px}.about-grid{grid-template-columns:1fr}.portrait-frame{max-width:290px;margin:0 auto 12px}.portrait-frame img{height:370px}.skill-grid,.projects,.video-panel,.award-grid{grid-template-columns:1fr}.project-media{height:220px}.timeline-item{grid-template-columns:1fr;gap:8px}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:145px}.gallery button:first-child{grid-row:span 1}.award{grid-template-columns:115px 1fr}.award img{width:115px;height:105px}.contact-box{padding:25px;display:block}.contact-actions{margin-top:20px}.footer{flex-direction:column}section{padding:78px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* V3: technical motion language, section transitions and interactive rover lab */
+html{scroll-behavior:smooth}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(circle at 15% 30%,rgba(97,231,228,.14) 0 1px,transparent 1.5px),radial-gradient(circle at 85% 70%,rgba(124,159,255,.12) 0 1px,transparent 1.5px);background-size:90px 90px,120px 120px}
+section{isolation:isolate;overflow:hidden}
+section:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.34;background:linear-gradient(115deg,transparent 0 48%,rgba(97,231,228,.045) 48.1%,transparent 48.4%),linear-gradient(0deg,transparent 0 97%,rgba(124,159,255,.10) 97.1%,transparent 97.3%);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+section:after{content:attr(data-sector);position:absolute;right:2.5%;top:28px;color:rgba(151,190,218,.16);font:9px "DM Mono",monospace;letter-spacing:.2em;pointer-events:none}
+.reveal{transform:translateY(42px) scale(.985);filter:blur(3px)}
+.reveal.in{transform:translateY(0) scale(1);filter:blur(0)}
+.project{transform-style:preserve-3d;will-change:transform}
+.project-content{transform:translateZ(18px)}
+.project-media img{backface-visibility:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),rgba(124,159,255,.6),transparent);opacity:.55}
+.hero-copy-wrap{position:relative;z-index:2}
+.hero-copy-wrap:after{content:"";position:absolute;left:-32px;top:10px;width:1px;height:250px;background:linear-gradient(transparent,var(--cyan),transparent);opacity:.28}
+.rover-lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center;padding:28px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(13,25,39,.96),rgba(8,16,27,.88));position:relative;overflow:hidden}
+.rover-lab:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(112,163,198,.06) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(112,163,198,.06) 40px);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.rover-copy{position:relative;z-index:2}.rover-copy h3{font-size:clamp(24px,3vw,36px);line-height:1.05;letter-spacing:-.065em;margin:14px 0}.rover-copy p{font-size:12px;color:var(--muted);max-width:450px}
+.rover-specs{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0}.rover-specs span{font:9px "DM Mono",monospace;color:#9eb2c7}.rover-specs b{display:block;color:var(--cyan);font-size:12px;font-weight:500;margin-bottom:4px}
+.rover-view{height:340px;min-width:0;position:relative;z-index:1}.rover-view canvas{width:100%;height:100%;display:block}
+.rover-controls{display:flex;gap:8px;flex-wrap:wrap}.rover-controls button{border:1px solid rgba(97,231,228,.35);background:rgba(97,231,228,.05);color:var(--cyan);font:9px "DM Mono",monospace;letter-spacing:.08em;padding:10px 12px;cursor:pointer;min-height:40px}.rover-controls button:hover,.rover-controls button[aria-pressed="true"]{background:var(--cyan);color:#071018}
+.rover-hint{position:absolute;right:16px;bottom:12px;color:#7890a9;font:8px "DM Mono",monospace;letter-spacing:.12em}
+.section-transition{height:1px;background:linear-gradient(90deg,transparent,rgba(97,231,228,.6),transparent);margin:0 auto;width:75%;opacity:.35}
+.project:focus-within,.project:focus{outline:1px solid var(--cyan);outline-offset:3px}
+@media(max-width:900px){.rover-lab{grid-template-columns:1fr}.rover-view{height:300px}}
+@media(max-width:650px){.rover-lab{padding:18px}.rover-view{height:260px}.hero-copy-wrap:after{display:none}section:after{display:none}}
+
+
+/* V4: cinematic case-study transitions and original-submission archive */
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:60px}.source-tile{min-height:200px;display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);background:linear-gradient(140deg,#101d2c,#080f19);text-decoration:none;color:inherit;transition:transform .35s,border-color .35s,background .35s}.source-tile:hover{transform:translateY(-7px);border-color:var(--cyan);background:#132436}.source-num,.source-arrow{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--cyan)}.source-tile strong{font-size:21px;letter-spacing:-.04em}.source-tile small{font-size:11px;color:var(--muted)}.source-arrow{margin-top:auto}
+.project{cursor:pointer}.project-detail-trigger{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:22px;padding:13px 0 0;background:none;border:0;border-top:1px solid var(--line);color:var(--cyan);font:10px 'DM Mono',monospace;letter-spacing:.1em;cursor:pointer}.project-detail-trigger span{font-size:18px}
+.project-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,32px);background:rgba(3,8,14,.92);backdrop-filter:blur(22px);opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}.project-overlay.open{opacity:1;visibility:visible}.project-sheet{background:#0b1521;border:1px solid rgba(97,231,228,.35);width:min(1100px,100%);max-height:92vh;overflow:auto;transform:translateY(75px) scale(.94);filter:blur(12px);transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s;box-shadow:0 30px 90px rgba(0,0,0,.5)}.project-overlay.open .project-sheet{transform:none;filter:blur(0)}.sheet-head,.sheet-bottom{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);font:9px 'DM Mono',monospace;letter-spacing:.14em;color:var(--cyan)}.sheet-head button,.sheet-bottom button{background:transparent;border:1px solid var(--line);color:var(--cyan);padding:10px 14px;cursor:pointer;font:10px 'DM Mono',monospace}.sheet-body{display:grid;grid-template-columns:1fr 1fr;min-height:390px}.sheet-body #detailMedia{min-height:390px;background:linear-gradient(135deg,#102a37,#0b101a);display:flex;align-items:center;justify-content:center;overflow:hidden}.sheet-body #detailMedia img{width:100%;height:100%;max-height:550px;object-fit:cover}.sheet-body #detailMedia .visual-fallback{padding:45px;font-size:clamp(32px,4vw,62px);font-weight:800;letter-spacing:-.08em;color:rgba(97,231,228,.7);line-height:1}.sheet-text{padding:clamp(24px,4vw,55px);display:flex;flex-direction:column;align-items:flex-start}.sheet-text h2{font-size:clamp(30px,4vw,54px);line-height:1.04;letter-spacing:-.065em;margin:22px 0}.sheet-kicker{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--cyan);margin:14px 0}.sheet-text p{font-size:14px;line-height:1.9;color:var(--muted)}.sheet-footer{font:9px 'DM Mono',monospace;color:#708ba0;margin-top:auto;padding-top:30px}.sheet-bottom{border-top:1px solid var(--line);border-bottom:0}.project-overlay.open~*{pointer-events:none}
+@media(max-width:800px){.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-body{grid-template-columns:1fr}.sheet-body #detailMedia{min-height:210px;max-height:260px}.sheet-body #detailMedia img{max-height:260px}.sheet-text{padding:24px}.project-sheet{max-height:90vh}}@media(max-width:480px){.source-grid{grid-template-columns:1fr}.source-tile{min-height:155px}}
+@media(prefers-reduced-motion:reduce){.project-overlay,.project-sheet,.source-tile{transition:none!important}}
+</style>
+<style>
+/* V5 / premium editorial motion */
+#sectionMarker{position:fixed;z-index:48;right:22px;bottom:20px;pointer-events:none;color:#61e7e4;background:rgba(5,14,23,.78);border:1px solid rgba(97,231,228,.22);padding:9px 12px;font:9px "DM Mono",monospace;letter-spacing:.16em;backdrop-filter:blur(12px)}
+#sectionMarker.pulse{animation:sectorReveal .65s cubic-bezier(.16,1,.3,1)}@keyframes sectorReveal{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.status-badge{display:inline-block;border:1px solid rgba(97,231,228,.34);padding:4px 7px;font:8px "DM Mono",monospace;color:#61e7e4;letter-spacing:.07em}
+.project[data-project-id="chess-robot"]{border-color:rgba(97,231,228,.43);background:linear-gradient(145deg,#102737,#0d1521)}
+.project[data-project-id="chess-robot"] .project-media{background:radial-gradient(circle at 45% 50%,rgba(97,231,228,.2),transparent 55%),#071523}
+.detail-point{margin:0 0 8px!important;font-size:12px!important;line-height:1.65!important}
+.sheet-text{display:block}.sheet-text .chips{display:flex}.sheet-text h2{margin:16px 0}.sheet-text .sheet-kicker{margin-top:20px}
+#projects .project{content-visibility:auto;contain-intrinsic-size:auto 550px}
+@media(max-width:650px){#sectionMarker{right:10px;bottom:10px;font-size:7px}.project-top{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#sectionMarker.pulse{animation:none}}
+</style></head>
+<body>
+<div id="sectionMarker">ENGINEERING PORTFOLIO</div><div id="progress"></div>
+<header class="nav" id="topnav"><div class="wrap nav-inner">
+<a class="brand" href="#home">YS<i>.</i></a>
+<nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#skills">Capabilities</a><a href="#rover-lab">Rover Lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a></nav>
+<a class="nav-cta" href="#contact">LET'S CONNECT ↗</a><button aria-label="Open menu" class="menu-btn" id="menuBtn">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home" style="border:0">
+<div class="wrap" style="display:contents">
+<div class="hero-copy-wrap">
+<div class="eyebrow">Mechatronics Engineering · Cairo, Egypt</div>
+<h1>Building<br/><span class="stroke">intelligent</span><br/><span class="cyan">machines.</span></h1>
+<p class="hero-copy">I'm <strong>Youssef Sameh Samir</strong>, a third-year Mechatronics Engineering student at the Egyptian Chinese University. I work across <strong>robotics, ROS 2, embedded systems and intelligent machines</strong> — connecting low-level control with robot-level behavior.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↘</span></a><a class="btn btn-ghost" href="mailto:yoyosameh11@gmail.com">GET IN TOUCH ↗</a></div>
+<div class="hero-meta">
+<div class="metric"><strong>3.77<span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
+<div class="metric"><strong>2028</strong><span>Expected Graduation</span></div>
+<div class="metric"><strong>ROS 2</strong><span>Jazzy · Gazebo · RViz</span></div>
+</div>
+</div>
+<div aria-label="Interactive 3D robotic arm. Drag to rotate the view." id="robot-stage">
+<div class="stage-label">LIVE 3D MODEL<br/><b>ROBOT ARM / 01</b><br/>DRAG TO ROTATE</div><div class="stage-coordinate">X + Y + Z / JOINT SPACE</div><div class="stage-hint">INTERACTIVE 3D · DRAG TO ORBIT</div>
+</div>
+</div>
+<div class="scroll-cue">SCROLL TO EXPLORE</div>
+</section>
+<section data-sector="SYS / 01" id="about"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">01 /</span> THE ENGINEER</div><h2>Curious by design.<br/>Hands-on by nature.</h2></div><p class="section-note">A practical engineering mindset: understand the system, build the parts, integrate the whole, and debug until it works.</p></div>
+<div class="about-grid reveal">
+<div class="portrait-frame"><img alt="Youssef Sameh Samir portrait" src="assets/youssef-portrait.jpg"/><span class="portrait-stamp">Y. SAMEH / ROBOTICS &amp; MECHATRONICS</span></div>
+<div class="about-copy">
+<p>I'm pursuing a <strong>B.Sc. in Mechatronics Engineering at the Egyptian Chinese University (ECU)</strong>. My foundation is in embedded C/C++, microcontrollers, sensors, motor control and power electronics, and I'm developing that foundation into robotics software and autonomous systems.</p>
+<p>I enjoy the full engineering loop — from understanding a problem and selecting components to writing firmware, integrating hardware and software, simulating behavior, and troubleshooting real system issues. My work includes ROS 2 robot simulation, a dual-arm chess system in development, automotive diagnostics, EV charging and embedded robotics.</p>
+<div class="facts">
+<div class="fact"><small>Education</small><b>B.Sc. Mechatronics · ECU</b></div><div class="fact"><small>Expected graduation</small><b>August 2028</b></div>
+<div class="fact"><small>Technical focus</small><b>Robotics · Embedded · ROS 2</b></div><div class="fact"><small>Languages</small><b>Arabic · English</b></div>
+</div>
+</div>
+</div>
+</div></section>
+<section data-sector="STACK / 02" id="skills"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">02 /</span> CAPABILITIES</div><h2>From firmware<br/>to full robot systems.</h2></div><p class="section-note">Tools and technical foundations grounded in hands-on coursework, training and project work.</p></div>
+<div class="skill-grid">
+<article class="skill reveal"><div class="symbol">⌘</div><h3>Robotics &amp; ROS 2</h3><p>ROS 2 Jazzy, Nodes, Topics, Launch, colcon, ros2_control, URDF/Xacro, TF, Gazebo Sim, RViz2, LiDAR LaserScan.</p></article>
+<article class="skill reveal"><div class="symbol">ϟ</div><h3>Embedded Systems</h3><p>Embedded C, AVR / ATmega32, ESP32, STM32 fundamentals, GPIO, ADC, PWM, Timers, Interrupts and peripheral drivers.</p></article>
+<article class="skill reveal"><div class="symbol">⌁</div><h3>Programming &amp; Linux</h3><p>C, C++, Python, Bash, OOP, Data Structures, Ubuntu 24.04, Linux CLI, Git and GitHub.</p></article>
+<article class="skill reveal"><div class="symbol">◎</div><h3>Electronics &amp; Control</h3><p>UART, I²C, SPI, CAN fundamentals, motor control, H-bridges, sensors, MPPT, CC/CV charging, Proteus and KiCad.</p></article>
+</div>
+</div></section>
+<section data-sector="ROVER / 03" id="rover-lab">
+<div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">03 /</span> ROBOTICS PLAYGROUND</div><h2>Explore the machine.</h2></div><p class="section-note">An interactive rover concept visual to reflect the systems I enjoy working on — chassis, drive, sensing and autonomy.</p></div>
+<div class="rover-lab reveal">
+<div class="rover-copy">
+<div class="eyebrow">MOBILE ROBOT / CONCEPT VIEWER</div>
+<h3>Built to move.<br/>Designed to sense.</h3>
+<p>Explore a stylized mobile rover platform. Rotate the model, switch to an exploded view, and inspect the main subsystems. This is a portfolio design visual, not a claim that this exact rover is a completed personal project.</p>
+<div class="rover-specs"><span><b>01</b>DIFFERENTIAL DRIVE</span><span><b>02</b>SENSOR MAST</span><span><b>03</b>MODULAR CHASSIS</span></div>
+<div class="rover-controls"><button aria-pressed="false" id="roverExplode" type="button">EXPLODED VIEW</button><button id="roverReset" type="button">RESET VIEW</button></div>
+</div>
+<div aria-label="Interactive 3D mobile rover model" class="rover-view" id="rover-view"><div class="rover-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
+</div>
+</div>
+</section>
+<section data-sector="FIELD / 03" id="projects"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">04 /</span> SELECTED WORK</div><h2>Engineering in action.</h2></div><p class="section-note">A selection of project work. Team contributions are described as contributions, and ongoing work is clearly marked.</p></div>
+<div class="filter-row"><button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="robotics">Robotics</button><button class="filter" data-filter="embedded">Embedded</button><button class="filter" data-filter="energy">Energy &amp; EV</button></div>
+<div class="projects"><article aria-label="Open project details" class="project reveal" data-category="robotics" data-project-id="chess-robot" role="button" tabindex="0"><div class="project-media"><div class="no-photo">DUAL ARM / MOVEIT / SYSTEM INTEGRATION</div><span class="media-tag">02 · IN DEVELOPMENT</span></div><div class="project-content"><div class="project-top"><span class="tag">ROBOTICS · SYSTEM INTEGRATION</span><span class="tag">ONGOING</span><span class="status-badge" data-status-for="chess-robot">IN PROGRESS</span></div><h3>Dual Robotic-Arm Chess System</h3><p>Contributing to a ROS 2 system designed around two robotic arms for chess-piece handling. Current work includes robot bringup and integration workflows, launch configurations, and connecting chess logic to robot move execution. The system remains in development.</p><div class="chips"><span>ROS 2</span><span>MoveIt</span><span>URDF / Xacro</span><span>RViz</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article aria-label="Open project details" class="project reveal" data-category="robotics" data-project-id="mobile-robot" role="button" tabindex="0"><div class="project-media"><div class="no-photo">ROS 2 / GAZEBO SIMULATION</div><span class="media-tag">01 · ROBOTICS SOFTWARE</span></div><div class="project-content"><div class="project-top"><span class="tag">ROS 2 · SIMULATION</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="mobile-robot">VIEW CASE STUDY</span></div><h3>Autonomous Mobile Robot with Obstacle Avoidance</h3><p>Built and tested a differential-drive robot in ROS 2 Jazzy and Gazebo Sim. Configured ros2_control, diff_drive_controller and joint_state_broadcaster, then implemented a custom Python node that reads LiDAR LaserScan sectors and publishes velocity commands for obstacle avoidance. Created an apartment-style Gazebo environment for indoor testing.</p><div class="chips"><span>ROS 2 Jazzy</span><span>Gazebo Sim</span><span>RViz2</span><span>Python</span><span>ros2_control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+
+<article aria-label="Open project details" class="project reveal" data-category="energy" data-project-id="voltix" role="button" tabindex="0"><div class="project-media"><img alt="Voltix solar smart battery swap station prototype" src="assets/voltix-battery-swap.jpg"/><span class="media-tag">03 · AWARD-WINNING TEAM PROJECT</span></div><div class="project-content"><div class="project-top"><span class="tag">ENERGY · IOT · EMBEDDED</span><span class="tag">1ST PLACE</span><span class="status-badge" data-status-for="voltix">VIEW CASE STUDY</span></div><h3>Voltix — Smart Solar Battery Swap Station</h3><p>Contributed to the charging-slot control subsystem, controller integration and current monitoring, helping determine battery charging status. The team won 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p><div class="chips"><span>ESP32</span><span>IoT Dashboard</span><span>Solar PV</span><span>Slot Control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article aria-label="Open project details" class="project reveal" data-category="embedded" data-project-id="medical-robot" role="button" tabindex="0"><div class="project-media"><img alt="Medical delivery line-follower robot project display" src="assets/medical-line-follower.jpg"/><span class="media-tag">04 · EMBEDDED ROBOTICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED · SENSORS · MOTION CONTROL</span><span class="tag">TEAM PROJECT</span><span class="status-badge" data-status-for="medical-robot">VIEW CASE STUDY</span></div><h3>Medical Delivery Line-Follower Robot</h3><p>Team project for a line-following medical delivery robot. My primary contribution was mechanical manufacturing and physical assembly, including supplier sourcing and practical prototyping decisions.</p><div class="chips"><span>Embedded C</span><span>Line Following</span><span>Ultrasonic</span><span>PWM</span><span>H-Bridge</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article aria-label="Open project details" class="project reveal" data-category="embedded" data-project-id="vehicle-fault" role="button" tabindex="0"><div class="project-media"><div class="no-photo">DUAL ECU / VEHICLE DIAGNOSTICS</div><span class="media-tag">05 · AUTOMOTIVE ELECTRONICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED C · AUTOMOTIVE</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="vehicle-fault">VIEW CASE STUDY</span></div><h3>Vehicle Fault Detection &amp; Logging System</h3><p>Architected a dual-ECU system for real-time vehicle subsystem monitoring and fault-code logging to I²C EEPROM. Developed modular interrupt-driven UART, I²C, ADC, Timer and PWM drivers, with LM35 and ultrasonic sensing plus inter-ECU UART communication.</p><div class="chips"><span>ATmega32</span><span>Embedded C</span><span>UART</span><span>I²C EEPROM</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article aria-label="Open project details" class="project reveal" data-category="energy" data-project-id="wireless-ev" role="button" tabindex="0"><div class="project-media"><img alt="Wireless EV charging project team and prototype" src="assets/wireless-ev-team.jpg"/><span class="media-tag">06 · POWER ELECTRONICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EV · RESONANT INDUCTIVE COUPLING</span><span class="tag">RECOGNITION</span><span class="status-badge" data-status-for="wireless-ev">VIEW CASE STUDY</span></div><h3>Wireless EV Charging System</h3><p>Collaborated across circuit design, component selection, sourcing, prototyping and experiments for a resonant inductive wireless power-transfer system. I also prepared project documentation and the exhibition banner.</p><div class="chips"><span>Power Electronics</span><span>IRFZ44N</span><span>LC Resonance</span><span>PCB</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article aria-label="Open project details" class="project reveal" data-category="energy" data-project-id="hybrid-charging" role="button" tabindex="0"><div class="project-media"><div class="no-photo">SOLAR PV + GRID / EV CHARGING</div><span class="media-tag">07 · ENERGY SYSTEMS</span></div><div class="project-content"><div class="project-top"><span class="tag">POWER · EMBEDDED · EV</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="hybrid-charging">VIEW CASE STUDY</span></div><h3>Hybrid Solar–Grid EV Charging Station</h3><p>Designed a hybrid charging concept combining solar PV input with grid backup and automatic switchover. Developed ESP32 monitoring and protection logic, with MPPT and CC/CV charging stages and 24 V / 48 V / 60 V output levels.</p><div class="chips"><span>ESP32</span><span>MPPT</span><span>CC/CV</span><span>Power Conversion</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article aria-label="Open project details" class="project reveal" data-category="embedded" data-project-id="energy-monitor" role="button" tabindex="0"><div class="project-media"><div class="no-photo">ESP32 / ACS712 / LIVE MEASUREMENT</div><span class="media-tag">08 · MONITORING</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED · SENSING</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="energy-monitor">VIEW CASE STUDY</span></div><h3>Smart Energy Monitor</h3><p>Designed an ESP32-based energy-monitoring system using an ACS712 current sensor, including data acquisition, signal processing, calibration, testing and troubleshooting.</p><div class="chips"><span>ESP32</span><span>ACS712</span><span>Embedded C</span><span>Calibration</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+</div>
+<div class="video-panel">
+<div class="video-card"><video controls="" playsinline="" poster="assets/wireless-ev-team.jpg" preload="metadata"><source src="media/wireless-ev-prototype.mp4" type="video/mp4"/></video><h3>Wireless EV Charging — Prototype Walkthrough</h3><p>Short clip of the physical project model supplied for the portfolio.</p></div>
+<div class="video-card"><img alt="Excellence in Applied Electromagnetics award poster" src="assets/electromagnetics-award.jpg" style="width:100%;max-height:330px;object-fit:cover"/><h3>Project Recognition</h3><p>Team recognition poster for Excellence in Applied Electromagnetics.</p></div>
+</div>
+</div></section>
+<section data-sector="OPS / 04" id="experience"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">05 /</span> EXPERIENCE &amp; DEVELOPMENT</div><h2>Learning by doing.</h2></div><p class="section-note">Training, industry exposure and team contributions — with current status stated accurately.</p></div>
+<div class="timeline reveal">
+<div class="timeline-item"><div class="timeline-date">2026 — Present</div><div><h3>ASU ROAR — Operations Management Team</h3><div class="role">Operations Sub-team Member · Ain Shams University Rover Team</div><p>Recently joined the Operations Management sub-team. I am currently getting involved and learning the team's workflow; specific responsibilities and any leadership role are still to be confirmed.</p><span class="pill">Recently joined · Role developing</span></div></div>
+<div class="timeline-item"><div class="timeline-date">2025 — Present</div><div><h3>Innovatronics — Egyptian Chinese University</h3><div class="role">Team Member · Voltix Project</div><p>Contributed to the embedded / IoT side of Voltix, focusing on charging-slot control, ESP32 dashboard integration, and sensor / actuator integration. The project earned 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">29 Jun — 29 Jul 2025</div><div><h3>Electronics Research Institute (ERI)</h3><div class="role">Summer Training · Classic Control Systems</div><p>Completed a four-week training program covering classic control systems, photovoltaic systems, sensors and instrumentation, with exposure to PCB manufacturing, e-waste and 3D design / printing.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">Sep 2024</div><div><h3>Corona Company</h3><div class="role">Manufacturing Intern · One Month</div><p>Gained practical exposure to industrial manufacturing processes, quality-control practices and production workflows.</p></div></div>
+</div>
+</div></section>
+<section data-sector="LOG / 05" id="recognition"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">06 /</span> RECOGNITION &amp; TRAINING</div><h2>Milestones that matter.</h2></div><p class="section-note">Verified highlights from the supplied CV and supporting photos.</p></div>
+<div class="award-grid reveal">
+<article class="award"><img alt="Voltix project display" src="assets/voltix-battery-swap.jpg"/><div><h3>1st Place — Energy &amp; Sustainability</h3><p>Made in ECU · Entrepreneurship &amp; Innovation Day · Innovatronics / Voltix team project.</p></div></article>
+<article class="award"><img alt="Excellence in Applied Electromagnetics poster" src="assets/electromagnetics-award.jpg"/><div><h3>Excellence in Applied Electromagnetics</h3><p>Recognition for the wireless EV charging project using resonant inductive coupling.</p></div></article>
+<article class="award"><img alt="ERI Summer Training 2025 certificate" src="assets/eri-certificate.jpg"/><div><h3>Electronics Research Institute — Summer Training</h3><p>Classic Control Systems · 29 June–29 July 2025 · Four weeks.</p></div></article>
+<article class="award"><div style="height:125px;display:grid;place-items:center;background:linear-gradient(145deg,#152c40,#0a1420);color:var(--cyan);font:11px 'DM Mono',monospace">EDGES ACADEMY</div><div><h3>Technical Training</h3><p>Embedded Systems Diploma (2025), Linux Administration (2026), Python (2026), and ROS course (three months; in progress in the supplied CV).</p></div></article>
+</div>
+</div></section>
+<section data-sector="ARCHIVE / 06" id="gallery"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow"><span class="section-index">07 /</span> FIELD NOTES</div><h2>People, prototypes, progress.</h2></div><p class="section-note">Actual supplied photos from project exhibitions, team work and training — not stock imagery.</p></div>
+<div class="gallery reveal">
+<button data-full="assets/voltix-battery-swap.jpg"><img alt="Youssef beside Voltix smart solar battery swap station" src="assets/voltix-battery-swap.jpg"/><span class="caption">Voltix · Smart Solar Battery Swap Station</span></button>
+<button data-full="assets/medical-line-follower.jpg"><img alt="Medical delivery robot display" src="assets/medical-line-follower.jpg"/><span class="caption">Medical Delivery Robot</span></button>
+<button data-full="assets/wireless-ev-team.jpg"><img alt="Wireless EV charging project team" src="assets/wireless-ev-team.jpg"/><span class="caption">Wireless EV Charging Team</span></button>
+<button data-full="assets/electromagnetics-award.jpg"><img alt="Electromagnetics award poster" src="assets/electromagnetics-award.jpg"/><span class="caption">Electromagnetics Recognition</span></button>
+<button data-full="assets/eri-certificate.jpg"><img alt="ERI certificate" src="assets/eri-certificate.jpg"/><span class="caption">ERI Summer Training Certificate</span></button>
+</div>
+</div></section>
+<section data-sector="ARCHIVE / 09" id="source-archive"><div class="wrap"><div class="section-head"><div><div class="eyebrow">09 / SOURCE ARCHIVE</div><h2>Code &amp; coursework archives.</h2></div><p class="section-note">Original submissions linked from Google Drive. These are reference archives; detailed technical claims will be added only after their contents are reviewed.</p></div><div class="source-grid"><a class="source-tile reveal" href="https://drive.google.com/file/d/12bXxP_7C39odLPbVIjj7TSfuTrMFiZkA/view" rel="noopener noreferrer" target="_blank"><span class="source-num">01 / ORIGINAL SUBMISSION</span><strong>C Programming — Project 1</strong><small>Source archive · details to be verified</small><span class="source-arrow">OPEN ARCHIVE ↗</span></a><a class="source-tile reveal" href="https://drive.google.com/file/d/1U74qL0xeRuBhDKIxtwLichIqnVuhSB64/view" rel="noopener noreferrer" target="_blank"><span class="source-num">02 / ORIGINAL SUBMISSION</span><strong>Mini Project 2</strong><small>Source archive · details to be verified</small><span class="source-arrow">OPEN ARCHIVE ↗</span></a><a class="source-tile reveal" href="https://drive.google.com/file/d/1w1KswyEh4Y212TKNs8P05AnuQ9nKw-Yz/view" rel="noopener noreferrer" target="_blank"><span class="source-num">03 / ORIGINAL SUBMISSION</span><strong>Mini Project 3</strong><small>Source archive · details to be verified</small><span class="source-arrow">OPEN ARCHIVE ↗</span></a><a class="source-tile reveal" href="https://drive.google.com/file/d/12iCkFHqz9ElXu2ztWQacEkk2nWOBVJiW/view" rel="noopener noreferrer" target="_blank"><span class="source-num">04 / ORIGINAL SUBMISSION</span><strong>Mini Project 4</strong><small>Source archive · details to be verified</small><span class="source-arrow">OPEN ARCHIVE ↗</span></a><a class="source-tile reveal" href="https://drive.google.com/file/d/1w8kobl-ItEvkAOvmKsraIAXFkQDoE3nd/view" rel="noopener noreferrer" target="_blank"><span class="source-num">05 / ORIGINAL SUBMISSION</span><strong>Final C Project</strong><small>Source archive · details to be verified</small><span class="source-arrow">OPEN ARCHIVE ↗</span></a><a class="source-tile reveal" href="https://drive.google.com/file/d/1lXFr2QsUFBmjfJEtzsWvnkqqTv1YTcWK/view" rel="noopener noreferrer" target="_blank"><span class="source-num">06 / ORIGINAL SUBMISSION</span><strong>Linux Final Submission</strong><small>Source archive · details to be verified</small><span class="source-arrow">OPEN ARCHIVE ↗</span></a></div></div></section>
+<section data-sector="CONNECT / 07" id="contact"><div class="wrap">
+<div class="contact-box reveal"><div><div class="eyebrow">08 / OPEN TO OPPORTUNITIES</div><h2>Let's build something<br/>that moves.</h2><p>Interested in robotics software, ROS 2, embedded systems, autonomous machines and collaborative engineering projects. Let's connect.</p></div>
+<div class="contact-actions"><a class="btn btn-primary" href="mailto:yoyosameh11@gmail.com">EMAIL ME ↗</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/youssef-sameh2311/" rel="noreferrer" target="_blank">LINKEDIN ↗</a><a class="btn btn-ghost" href="https://github.com/yoyo-2311" rel="noreferrer" target="_blank">GITHUB ↗</a></div></div>
+</div></section>
+</main>
+<footer class="wrap footer"><span>© 2026 YOUSSEF SAMEH SAMIR</span><span>ROBOTICS SOFTWARE · EMBEDDED SYSTEMS · MECHATRONICS</span><a href="#home">BACK TO TOP ↑</a></footer>
+<div aria-hidden="true" class="project-overlay" id="projectOverlay"><div aria-labelledby="detailTitle" aria-modal="true" class="project-sheet" role="dialog" tabindex="-1"><div class="sheet-head"><span>PROJECT FILE / ENGINEERING CASE STUDY</span><button aria-label="Close project details" id="closeProject" type="button">CLOSE ✕</button></div><div class="sheet-body"><div id="detailMedia"></div><div class="sheet-text"><div class="chips" id="detailTags"></div><h2 id="detailTitle"></h2><div class="sheet-kicker">OVERVIEW</div><p id="detailDescription"></p><div class="sheet-kicker">TECHNOLOGY STACK</div><div class="chips" id="detailStack"></div><div class="sheet-kicker">MY CONTRIBUTION</div><p class="detail-point" id="detailRole"></p><div class="sheet-kicker">ENGINEERING CHALLENGE</div><p class="detail-point" id="detailChallenge"></p><div class="sheet-kicker">APPROACH</div><p class="detail-point" id="detailApproach"></p><div class="sheet-kicker">RESULT / CURRENT STATE</div><p class="detail-point" id="detailOutcome"></p><div class="sheet-kicker">NEXT MILESTONE</div><p class="detail-point" id="detailNext"></p><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
+<div class="lightbox" id="lightbox"><button id="closeLightbox">CLOSE ✕</button><img alt="Expanded project photograph" id="lightboxImg"/></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const host=document.getElementById('robot-stage');
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x070b12,.055);
+const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);
+camera.position.set(6.4,4.4,8.2);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(host.clientWidth,host.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+host.prepend(renderer.domElement);
+renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';renderer.domElement.style.display='block';
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.055;controls.enablePan=false;controls.minDistance=6;controls.maxDistance=14;controls.maxPolarAngle=Math.PI*.78;controls.target.set(0,1.5,0);
+scene.add(new THREE.HemisphereLight(0xb8e9ff,0x101827,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(5,8,6);scene.add(key);
+const rim=new THREE.PointLight(0x48e5e1,18,12);rim.position.set(-4,3,1);scene.add(rim);
+const blue=new THREE.PointLight(0x6c8fff,13,10);blue.position.set(3,2,-4);scene.add(blue);
+const metal=new THREE.MeshStandardMaterial({color:0x7899ad,metalness:.82,roughness:.25});
+const dark=new THREE.MeshStandardMaterial({color:0x15283a,metalness:.75,roughness:.32});
+const glow=new THREE.MeshStandardMaterial({color:0x56e8e4,emissive:0x168e91,emissiveIntensity:1.7,metalness:.4,roughness:.2});
+const jointMat=new THREE.MeshStandardMaterial({color:0x1a2c3e,metalness:.8,roughness:.22});
+function cylinderBetween(a,b,r1,r2,mat,parent){const d=new THREE.Vector3().subVectors(b,a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),32),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
+function joint(parent,r){const g=new THREE.Group();const core=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),jointMat);g.add(core);const ring=new THREE.Mesh(new THREE.TorusGeometry(r*1.13,.035,10,48),glow);ring.rotation.x=Math.PI/2;g.add(ring);parent.add(g);return g}
+const robot=new THREE.Group();scene.add(robot);
+const base=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.22,.38,64),dark);base.position.y=.2;robot.add(base);
+const baseRing=new THREE.Mesh(new THREE.TorusGeometry(.9,.035,10,64),glow);baseRing.rotation.x=Math.PI/2;baseRing.position.y=.41;robot.add(baseRing);
+const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(.55,.7,.62,48),metal);pedestal.position.y=.66;robot.add(pedestal);
+const shoulder=joint(robot,.48);shoulder.position.set(0,1.12,0);
+const upper=new THREE.Group();upper.position.copy(shoulder.position);robot.add(upper);
+const upperJoint=new THREE.Mesh(new THREE.SphereGeometry(.34,32,24),jointMat);upper.add(upperJoint);
+cylinderBetween(new THREE.Vector3(0,1.12,0),new THREE.Vector3(0,2.85,0),.29,.23,metal,robot);
+const elbow=joint(robot,.32);elbow.position.set(0,2.85,0);
+const fore=new THREE.Group();fore.position.copy(elbow.position);robot.add(fore);
+cylinderBetween(new THREE.Vector3(0,0,0),new THREE.Vector3(1.35,1.05,0),.23,.17,metal,fore);
+const elbowCap=new THREE.Mesh(new THREE.TorusGeometry(.33,.055,12,48),glow);elbowCap.position.set(0,0,0);elbowCap.rotation.y=Math.PI/2;fore.add(elbowCap);
+const wrist=joint(fore,.23);wrist.position.set(1.35,1.05,0);
+const tool=new THREE.Group();tool.position.copy(wrist.position);fore.add(tool);
+const toolBody=new THREE.Mesh(new THREE.BoxGeometry(.48,.3,.42),dark);tool.add(toolBody);
+const finger1=new THREE.Mesh(new THREE.BoxGeometry(.12,.48,.12),metal);finger1.position.set(.18,-.32,.12);finger1.rotation.z=-.2;tool.add(finger1);
+const finger2=finger1.clone();finger2.position.set(.18,-.32,-.12);tool.add(finger2);
+const led=new THREE.Mesh(new THREE.SphereGeometry(.09,20,16),glow);led.position.set(.05,.22,0);tool.add(led);
+const floor=new THREE.GridHelper(14,28,0x24485b,0x172b3b);floor.position.y=-.015;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,.012,8,160),new THREE.MeshBasicMaterial({color:0x2a7682,transparent:true,opacity:.45}));ring.rotation.x=Math.PI/2;ring.position.y=.02;scene.add(ring);
+// Fine ambient particles
+const count=420,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=Math.random()*7;positions[i*3+2]=(Math.random()-.5)*9}
+const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x63d9df,size:.018,transparent:true,opacity:.6}));scene.add(pts);
+let t=0;
+function animate(){requestAnimationFrame(animate);t+=.008;shoulder.rotation.y=Math.sin(t*.65)*.22;fore.rotation.z=-.35+Math.sin(t*.9)*.13;fore.rotation.y=Math.sin(t*.45)*.18;tool.rotation.z=Math.sin(t*1.2)*.08;led.material.emissiveIntensity=1.2+Math.sin(t*3)*.6;pts.rotation.y=t*.012;controls.update();renderer.render(scene,camera)}
+animate();
+const resize=()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
+new ResizeObserver(resize).observe(host);
+</script>
+<script>
+const nav=document.getElementById('topnav'),navlinks=document.getElementById('navlinks'),menu=document.getElementById('menuBtn');
+menu.addEventListener('click',()=>navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObserver.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('.navlinks a')];
+const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(s=>sectionObserver.observe(s));
+const progress=document.getElementById('progress');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';nav.classList.toggle('scrolled',scrollY>20)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.project')];
+filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;cards.forEach((c,i)=>{const show=f==='all'||c.dataset.category===f;c.hidden=!show;if(show){c.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,delay:i*35,easing:'cubic-bezier(.22,.75,.2,1)'})}})}));
+const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lightboxImg');
+document.querySelectorAll('.gallery button').forEach(b=>b.addEventListener('click',()=>{lbimg.src=b.dataset.full;lb.classList.add('open')}));
+const close=()=>lb.classList.remove('open');document.getElementById('closeLightbox').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const host=document.getElementById('rover-view');
+if(host){
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1521,10,24);
+ const camera=new THREE.PerspectiveCamera(38,1,.1,60);camera.position.set(6,4.6,7);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.prepend(renderer.domElement);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.target.set(0,.9,0);controls.minDistance=4.4;controls.maxDistance=13;controls.maxPolarAngle=Math.PI*.48;
+ scene.add(new THREE.HemisphereLight(0xd8f0ff,0x152031,2.2));
+ const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(5,8,4);scene.add(key);
+ const cyan=new THREE.PointLight(0x61e7e4,18,12);cyan.position.set(-3,3,2);scene.add(cyan);
+ const blue=new THREE.PointLight(0x7c9fff,13,12);blue.position.set(3,2,-3);scene.add(blue);
+ const mat=(color,metalness=.4,roughness=.4,emissive=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:.8});
+ const chassisMat=mat(0x263d52,.8,.3),panelMat=mat(0x101d2b,.6,.35),metalMat=mat(0x8ca9bb,.85,.22),rubberMat=mat(0x10151c,.15,.8),glowMat=mat(0x61e7e4,.4,.25,0x126c70),glassMat=mat(0x7c9fff,.55,.18,0x172e69);
+ const rover=new THREE.Group();scene.add(rover);
+ const lower=new THREE.Group(),upper=new THREE.Group(),sensor=new THREE.Group(),wheels=[];
+ const base=new THREE.Mesh(new THREE.BoxGeometry(3.1,.34,2.05),chassisMat);base.position.y=.92;lower.add(base);
+ const belly=new THREE.Mesh(new THREE.BoxGeometry(2.45,.22,1.55),panelMat);belly.position.y=.63;lower.add(belly);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(2.5,.12,1.65),metalMat);deck.position.y=1.17;upper.add(deck);
+ // Protective corner rails
+ for(const x of [-1.42,1.42])for(const z of [-.91,.91]){
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.42,12),glowMat);post.position.set(x,1.4,z);upper.add(post);
+ }
+ // Four drive wheels with visible hubs and tread ribs.
+ for(const x of [-1.48,1.48])for(const z of [-1.05,1.05]){
+  const wg=new THREE.Group();wg.position.set(x,.68,z);
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.32,40),rubberMat);tire.rotation.x=Math.PI/2;wg.add(tire);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.34,32),metalMat);hub.rotation.x=Math.PI/2;wg.add(hub);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.36,24),glowMat);cap.rotation.x=Math.PI/2;wg.add(cap);
+  for(let i=0;i<18;i++){const rib=new THREE.Mesh(new THREE.BoxGeometry(.055,.09,.34),panelMat);const a=i*Math.PI*2/18;rib.position.set(Math.cos(a)*.465,Math.sin(a)*.465,0);rib.rotation.z=a;wg.add(rib)}
+  rover.add(wg);wheels.push(wg);
+ }
+ // Front bumper and headlights.
+ const bumper=new THREE.Mesh(new THREE.BoxGeometry(2.85,.16,.16),metalMat);bumper.position.set(0,.82,1.08);lower.add(bumper);
+ for(const x of [-.92,.92]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.25,.12,.06),glowMat);lamp.position.set(x,1.0,1.17);lower.add(lamp)}
+ // Electronics box and mast.
+ const electronics=new THREE.Mesh(new THREE.BoxGeometry(1.25,.46,.92),panelMat);electronics.position.set(0,1.48,0);upper.add(electronics);
+ const topPanel=new THREE.Mesh(new THREE.BoxGeometry(1.0,.035,.68),glassMat);topPanel.position.set(0,1.73,0);upper.add(topPanel);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.85,16),metalMat);mast.position.set(0,2.12,-.55);sensor.add(mast);
+ const lidarBase=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.12,32),panelMat);lidarBase.position.set(0,2.57,-.55);sensor.add(lidarBase);
+ const lidar=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.13,32),glowMat);lidar.position.set(0,2.68,-.55);sensor.add(lidar);
+ const cameraHousing=new THREE.Mesh(new THREE.BoxGeometry(.38,.25,.3),panelMat);cameraHousing.position.set(0,2.25,.48);sensor.add(cameraHousing);
+ const lens=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.07,24),glassMat);lens.rotation.x=Math.PI/2;lens.position.set(0,2.25,.65);sensor.add(lens);
+ // Small antenna.
+ const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.018,.025,.48,10),metalMat);antenna.position.set(.9,1.85,-.5);sensor.add(antenna);
+ const antennaTip=new THREE.Mesh(new THREE.SphereGeometry(.065,16,12),glowMat);antennaTip.position.set(.9,2.1,-.5);sensor.add(antennaTip);
+ rover.add(lower,upper,sensor);
+ const grid=new THREE.GridHelper(16,32,0x326174,0x1b3345);grid.position.y=.05;scene.add(grid);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.65,.014,8,100),new THREE.MeshBasicMaterial({color:0x2c8892,transparent:true,opacity:.55}));halo.rotation.x=Math.PI/2;halo.position.y=.06;scene.add(halo);
+ const explode=document.getElementById('roverExplode');let exploded=false;
+ explode.addEventListener('click',()=>{exploded=!exploded;explode.setAttribute('aria-pressed',String(exploded));explode.textContent=exploded?'ASSEMBLED VIEW':'EXPLODED VIEW'});
+ document.getElementById('roverReset').addEventListener('click',()=>{controls.reset();camera.position.set(6,4.6,7);controls.target.set(0,.9,0);controls.update();exploded=false;explode.setAttribute('aria-pressed','false');explode.textContent='EXPLODED VIEW'});
+ const clock=new THREE.Clock();
+ function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();controls.update();sensor.rotation.y=Math.sin(t*.45)*.08;lidar.rotation.y=t*1.7;wheels.forEach((w,i)=>{w.rotation.x+=.002*(i%2?1:-1)});upper.position.y=exploded?1.05:0;sensor.position.y=exploded?1.45:0;upper.position.x=exploded?.1:0;sensor.position.x=exploded?-.1:0;renderer.render(scene,camera)}
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+ new ResizeObserver(resize).observe(host);resize();render();
+}
+</script>
+<script>
+/* Subtle 3D card response, with reduced-motion and touch fallbacks. */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.project').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(0.5-y)*4}deg) rotateY(${(x-.5)*5}deg) translateY(-4px)`});
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+ });
+}
+</script>
+<script src="projects-data.js"></script><script>
+(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');returnFocus=document.activeElement;document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
+function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';returnFocus?.focus?.()}
+cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
+</script><script>
+(()=>{
+ const records=window.PORTFOLIO_PROJECTS||[];
+ const cards=[...document.querySelectorAll('#projects .project')];
+ const ids=['Role','Challenge','Approach','Outcome','Next'];
+ function update(){const title=document.getElementById('detailTitle').textContent;
+ const card=cards.find(c=>c.querySelector('h3')?.textContent===title);
+ const data=records.find(p=>p.id===card?.dataset.projectId);
+ if(!data)return;
+ document.querySelector('.sheet-head span').textContent='PROJECT FILE / '+data.status.toUpperCase();
+ ids.forEach(k=>document.getElementById('detail'+k).textContent=data[k.toLowerCase()]||'Further documentation pending.');
+ }
+ new MutationObserver(()=>{if(document.getElementById('projectOverlay').classList.contains('open'))update()}).observe(document.getElementById('detailTitle'),{childList:true,subtree:true});
+ cards.forEach(c=>{const data=records.find(p=>p.id===c.dataset.projectId);if(data){const s=c.querySelector('.status-badge');if(s)s.textContent=data.status.toUpperCase()}});
+ // Enhanced transitions: progress stripe and section-change labels.
+ const marker=document.getElementById('sectionMarker');
+ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){marker.textContent=e.target.dataset.sector||'ENGINEERING PORTFOLIO';marker.classList.remove('pulse');void marker.offsetWidth;marker.classList.add('pulse')}}),{rootMargin:'-40% 0px -50% 0px'});
+ document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+})();</script></body></html>
