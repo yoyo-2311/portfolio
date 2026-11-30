@@ -136,7 +136,11 @@ section:after{content:attr(data-sector);position:absolute;right:2.5%;top:28px;co
 @media(prefers-reduced-motion:reduce){
   .motion-pending{opacity:1;transform:none;filter:none}
 }
-</style></head>
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
 <body>
 <div id="sectionMarker">ENGINEERING PORTFOLIO</div><div id="progress"></div>
 <header class="nav" id="topnav"><div class="wrap nav-inner">
@@ -258,7 +262,7 @@ section:after{content:attr(data-sector);position:absolute;right:2.5%;top:28px;co
 <div aria-hidden="true" class="project-overlay" id="projectOverlay"><div aria-labelledby="detailTitle" aria-modal="true" class="project-sheet" role="dialog" tabindex="-1"><div class="sheet-head"><span>PROJECT FILE / ENGINEERING CASE STUDY</span><button aria-label="Close project details" id="closeProject" type="button">CLOSE ✕</button></div><div class="sheet-body"><div id="detailMedia"></div><div class="sheet-text"><div class="chips" id="detailTags"></div><h2 id="detailTitle"></h2><div class="sheet-kicker">OVERVIEW</div><p id="detailDescription"></p><div class="sheet-kicker">TECHNOLOGY STACK</div><div class="chips" id="detailStack"></div><div class="sheet-kicker">MY CONTRIBUTION</div><p class="detail-point" id="detailRole"></p><div class="sheet-kicker">ENGINEERING CHALLENGE</div><p class="detail-point" id="detailChallenge"></p><div class="sheet-kicker">APPROACH</div><p class="detail-point" id="detailApproach"></p><div class="sheet-kicker">RESULT / CURRENT STATE</div><p class="detail-point" id="detailOutcome"></p><div class="sheet-kicker">NEXT MILESTONE</div><p class="detail-point" id="detailNext"></p><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
 <div class="lightbox" id="lightbox"><button id="closeLightbox">CLOSE ✕</button><img alt="Expanded project photograph" id="lightboxImg"/></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from 'three';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
 const host=document.getElementById('robot-stage');
@@ -368,7 +372,7 @@ document.querySelectorAll('.gallery button').forEach(b=>b.addEventListener('clic
 const close=()=>lb.classList.remove('open');document.getElementById('closeLightbox').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from 'three';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('rover-view');
 if(host){
