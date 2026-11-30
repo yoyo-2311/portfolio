@@ -379,7 +379,7 @@ section{padding-block:var(--section-space)}
 .project-content p,.skill p,.award p,.source-tile small,.video-card p{font-size:var(--small-size);color:var(--muted)}
 .project-top .tag,.chips span,.status-badge,.pill{border-radius:var(--small-radius);color:var(--text);border-color:var(--line)}
 .project-top .status-badge{color:var(--cyan)}
-.navlinks a,.stage-hint,.stage-coordinate,.rover-hint,.scroll-cue,.sheet-kicker,.sheet-footer,.sheet-bottom{color:var(--subtle)}
+.navlinks a,.filter,.stage-hint,.stage-coordinate,.rover-hint,.scroll-cue,.sheet-kicker,.sheet-footer,.sheet-bottom{color:var(--subtle)}
 .hero-meta .metric span{color:var(--subtle)}
 .hero-actions .btn-ghost{opacity:.92}
 :where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
@@ -404,7 +404,7 @@ section{padding-block:var(--section-space)}
 :root[data-theme="light"] .hero h1 span{color:var(--cyan)}
 :root[data-theme="light"] .nav,:root[data-theme="light"] .navlinks{background:#edf7f9f5}
 :root[data-theme="light"] :is(.skill,.project,.award,.source-tile,.contact-box,.rover-lab,.project-sheet,.sheet-text){background:var(--surface);color:var(--text)}
-:root[data-theme="light"] :is(#robot-stage,.rover-view){--subtle:#a6c2d4;--focus:#90fff0}
+:root[data-theme="light"] :is(#robot-stage,.rover-view){--subtle:#c0dbe3;--focus:#90fff0}
 :root[data-theme="light"] .btn-primary{color:#fff}
 :root[data-theme="light"] :is(.media-tag,.rover-view .rover-hint){color:#d1eef4}
 :root[data-theme="light"] .visual-fallback{color:#96eadf}
@@ -441,6 +441,7 @@ section{padding-block:var(--section-space)}
 #commandResults{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 #commandResults button{width:100%;text-align:left}
 #commandResults [hidden]{display:none}
+.project:focus-within{outline:2px solid var(--focus);outline-offset:3px}
 </style>
 <style>
 .model-unavailable{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:80%;text-align:center;color:#afc9de}
@@ -599,7 +600,7 @@ LiDAR LaserScan → Python node → velocity commands</pre>
   <p class="visually-hidden">ROS 2 Jazzy, Gazebo Sim and RViz2. The Python node reads LiDAR LaserScan data and publishes velocity commands.</p>
 </div>
 </section><div class="detail-links" id="detailVehicleLinks" hidden><a class="btn btn-primary" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" target="_blank" rel="noopener">View source</a><a class="btn btn-ghost" href="#vehicle-diagnostics-demo">Watch demo</a></div><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
-<div class="lightbox" id="lightbox"><button id="closeLightbox">CLOSE ✕</button><img alt="Expanded project photograph" id="lightboxImg"/></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Project photograph" aria-modal="true" aria-hidden="true"><button id="closeLightbox" type="button">CLOSE ✕</button><div id="lightboxMedia"></div></div>
 <script>
 function nearViewport(host, initialize) {
   let controller, pending=false, near=false;
@@ -902,9 +903,42 @@ filters.forEach(button=>{
     });
   });
 });
-const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lightboxImg');
-document.querySelectorAll('.gallery button').forEach(b=>b.addEventListener('click',()=>{lbimg.src=b.dataset.full;lb.classList.add('open')}));
-const close=()=>lb.classList.remove('open');document.getElementById('closeLightbox').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const lightbox=document.getElementById('lightbox');
+const lightboxMedia=document.getElementById('lightboxMedia');
+const lightboxClose=document.getElementById('closeLightbox');
+const main=document.querySelector('main');
+const siteHeader=document.querySelector('.nav');
+const backgroundControl=document.querySelector('.field-motion-button');
+function setContentInert(inert){
+  [main,siteHeader,backgroundControl].forEach(element=>element.inert=inert);
+}
+let galleryTrigger;
+document.querySelectorAll('.gallery button').forEach(button=>button.addEventListener('click',()=>{
+  galleryTrigger=button;
+  const image=document.createElement('img');
+  image.src=button.dataset.full;
+  image.alt=button.querySelector('img')?.alt||'Project photograph';
+  lightboxMedia.replaceChildren(image);
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setContentInert(true);
+  lightboxClose.focus();
+}));
+function closeLightbox(){
+  if(!lightbox.classList.contains('open'))return;
+  setContentInert(false);
+  galleryTrigger?.focus();
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+lightboxClose.addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox()});
+lightbox.addEventListener('keydown',event=>{
+  if(event.key==='Escape')closeLightbox();
+  if(event.key==='Tab'){event.preventDefault();lightboxClose.focus();}
+});
 </script>
 <script type="module">
 const host=document.getElementById('rover-view');
@@ -999,9 +1033,78 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefe
 }
 </script>
 <script src="projects-data.js"></script><script>
-(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');if(!overlay.classList.contains('open'))returnFocus=document.activeElement;document.getElementById('detailVehicleLinks').hidden=card.dataset.projectId!=='vehicle-fault';document.getElementById('detailRosGraph').hidden=card.dataset.projectId!=='mobile-robot';document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
-function close(restoreFocus=true){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(restoreFocus!==false)returnFocus?.focus?.()}
-document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('click',()=>close(false));cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button,a[href]')].filter(el=>!el.closest('[hidden]')&&!el.disabled);if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
+(() => {
+  const overlay=document.getElementById('projectOverlay');
+  const sheet=overlay.querySelector('.project-sheet');
+  const closeButton=document.getElementById('closeProject');
+  const vehicleLinks=document.getElementById('detailVehicleLinks');
+  const rosGraph=document.getElementById('detailRosGraph');
+  const cards=[...document.querySelectorAll('#projects article.project')];
+  let active=0;
+  let returnFocus;
+  function open(index, trigger) {
+    active=(index+cards.length)%cards.length;
+    const card=cards[active];
+    if(!overlay.classList.contains('open'))returnFocus=trigger;
+    vehicleLinks.hidden=card.dataset.projectId!=='vehicle-fault';
+    rosGraph.hidden=card.dataset.projectId!=='mobile-robot';
+    document.getElementById('detailTitle').textContent=card.querySelector('h3').textContent;
+    document.getElementById('detailDescription').textContent=card.querySelector('.project-content p').textContent;
+    document.getElementById('detailTags').innerHTML=card.querySelector('.project-top').innerHTML;
+    document.getElementById('detailStack').innerHTML=card.querySelector('.chips').innerHTML;
+    const media=document.getElementById('detailMedia');
+    const image=card.querySelector('.project-media img');
+    if(image){
+      const copy=image.cloneNode(true);
+      copy.loading='eager';
+      media.replaceChildren(copy);
+    }else{
+      const fallback=document.createElement('div');
+      fallback.className='visual-fallback';
+      fallback.textContent=card.querySelector('.no-photo')?.textContent||'Engineering project';
+      media.replaceChildren(fallback);
+    }
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden','false');
+    sheet.scrollTop=0;
+    setContentInert(true);
+    document.body.style.overflow='hidden';
+    closeButton.focus();
+  }
+  function close(restore=true){
+    setContentInert(false);
+    if(restore)returnFocus?.focus({preventScroll:true});
+    else document.activeElement?.blur();
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  cards.forEach((card,index)=>{
+    const trigger=card.querySelector('.project-detail-trigger');
+    trigger.setAttribute('aria-label','Explore '+card.querySelector('h3').textContent);
+    card.addEventListener('click',event=>{
+      if(!event.target.closest('a'))open(index,trigger);
+    });
+  });
+  vehicleLinks.querySelector('a[href^="#"]').addEventListener('click',()=>close(false));
+  closeButton.addEventListener('click',()=>close());
+  document.getElementById('nextProject').addEventListener('click',()=>{
+    const visible=cards.filter(card=>!card.hidden);
+    const next=visible[(visible.indexOf(cards[active])+1)%visible.length];
+    open(cards.indexOf(next));
+  });
+  overlay.addEventListener('click',event=>{if(event.target===overlay)close()});
+  overlay.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();close();return;}
+    if(event.key!=='Tab')return;
+    const controls=[...sheet.querySelectorAll('button,a[href]')].filter(el=>!el.closest('[hidden]')&&!el.disabled);
+    const edge=event.shiftKey?controls[0]:controls.at(-1);
+    if(document.activeElement===edge){
+      event.preventDefault();
+      (event.shiftKey?controls.at(-1):controls[0]).focus();
+    }
+  });
+})();
 </script><script>
 (()=>{
  const records=window.PORTFOLIO_PROJECTS||[];
@@ -1039,6 +1142,7 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
     const button=document.createElement('button');
     button.type='button';
     button.textContent=section.querySelector('h2')?.textContent.trim() || 'Home';
+    li.dataset.search=section.id.replaceAll('-',' ')+' '+button.textContent.toLowerCase();
     button.addEventListener('click', () => {
       palette.close();
       const title=section.querySelector('h1,h2');
@@ -1052,7 +1156,7 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
   });
   function filter(){
     const query=search.value.trim().toLowerCase();
-    options.forEach(item=>item.hidden=!item.textContent.toLowerCase().includes(query));
+    options.forEach(item=>item.hidden=!item.dataset.search.includes(query));
     document.getElementById('commandEmpty').hidden=options.some(item=>!item.hidden);
   }
   function openPalette(){
