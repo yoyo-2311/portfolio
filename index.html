@@ -442,6 +442,9 @@ section{padding-block:var(--section-space)}
 #commandResults button{width:100%;text-align:left}
 #commandResults [hidden]{display:none}
 </style>
+<style>
+.model-unavailable{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:80%;text-align:center;color:#afc9de}
+</style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
@@ -473,7 +476,7 @@ section{padding-block:var(--section-space)}
 <div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↘</span></a><a class="btn btn-ghost" href="mailto:yoyosameh11@gmail.com">GET IN TOUCH ↗</a></div>
 <div class="hero-meta">
 <div class="metric"><strong><b class="count-up" aria-hidden="true">3.77</b><span class="visually-hidden">3.77</span><span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
-<div class="metric"><strong><b class="count-up" aria-hidden="true">2028</b><span class="visually-hidden">2028</span></strong><span>Expected Graduation</span></div>
+<div class="metric"><strong>2028</strong><span>Expected Graduation</span></div>
 <div class="metric"><strong>ROS 2</strong><span>Jazzy · Gazebo · RViz</span></div>
 </div>
 </div>
@@ -597,11 +600,66 @@ LiDAR LaserScan → Python node → velocity commands</pre>
 </div>
 </section><div class="detail-links" id="detailVehicleLinks" hidden><a class="btn btn-primary" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" target="_blank" rel="noopener">View source</a><a class="btn btn-ghost" href="#vehicle-diagnostics-demo">Watch demo</a></div><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
 <div class="lightbox" id="lightbox"><button id="closeLightbox">CLOSE ✕</button><img alt="Expanded project photograph" id="lightboxImg"/></div>
+<script>
+function nearViewport(host, initialize) {
+  let controller, pending=false, near=false;
+  async function update() {
+    if(controller){controller.setVisible(near&&!document.hidden);return;}
+    if(!near||document.hidden||pending)return;
+    pending=true;
+    try {
+      controller=await initialize();
+      controller.setVisible(near&&!document.hidden);
+    } catch {
+      const message=document.createElement('p');
+      message.className='model-unavailable';
+      message.textContent='3D preview is unavailable in this browser.';
+      host.querySelector(':scope > .stage-hint, :scope > .rover-hint')?.replaceWith(message);
+    }
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{near=entry.isIntersecting;update();},{rootMargin:'120px'}).observe(host);
+  }else{near=true;update();}
+  document.addEventListener('visibilitychange',update);
+}
+function modelLoop(render, controls) {
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false, frame=0, lastTime;
+  function draw(now){
+    frame=0;
+    if(!visible)return;
+    const elapsed=lastTime===undefined?0:Math.min((now-lastTime)/1000,.05);
+    lastTime=now;
+    render(motion.matches?0:elapsed,motion.matches);
+    if(!motion.matches&&!frame)invalidate();
+  }
+  function invalidate(){
+    if(visible&&!frame)frame=requestAnimationFrame(draw);
+  }
+  controls.addEventListener('change',invalidate);
+  function updateMotion(){
+    controls.enableDamping=!motion.matches;
+    invalidate();
+  }
+  motion.addEventListener('change',updateMotion);
+  updateMotion();
+  function setVisible(value){
+    if(visible===value)return;
+    visible=value;
+    lastTime=undefined;
+    if(visible)invalidate();
+    else{cancelAnimationFrame(frame);frame=0;}
+  }
+  return {invalidate,setVisible};
+}
+</script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-
 const host=document.getElementById('robot-stage');
+nearViewport(host,async()=>{
+ const [THREE,{OrbitControls}]=await Promise.all([
+   import('three'),
+   import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js')
+ ]);
 const scene=new THREE.Scene();
 scene.fog=new THREE.FogExp2(0x070b12,.055);
 const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);
@@ -649,11 +707,44 @@ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,.012,8,160),new THREE.Mesh
 // Fine ambient particles
 const count=420,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=Math.random()*7;positions[i*3+2]=(Math.random()-.5)*9}
 const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x63d9df,size:.018,transparent:true,opacity:.6}));scene.add(pts);
-let t=0;
-function animate(){requestAnimationFrame(animate);t+=.008;shoulder.rotation.y=Math.sin(t*.65)*.22;fore.rotation.z=-.35+Math.sin(t*.9)*.13;fore.rotation.y=Math.sin(t*.45)*.18;tool.rotation.z=Math.sin(t*1.2)*.08;led.material.emissiveIntensity=1.2+Math.sin(t*3)*.6;pts.rotation.y=t*.012;controls.update();renderer.render(scene,camera)}
-animate();
-const resize=()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
+let t=0, x=0, y=0, targetX=0, targetY=0;
+function follow(event){
+  const bounds=host.getBoundingClientRect();
+  targetX=Math.max(-1,Math.min(1,(event.clientX-bounds.left)/bounds.width*2-1));
+  targetY=Math.max(-1,Math.min(1,(event.clientY-bounds.top)/bounds.height*2-1));
+}
+addEventListener('pointermove',event=>{if(event.pointerType==='mouse')follow(event);},{passive:true});
+host.addEventListener('pointermove',event=>{if(event.pointerType==='touch')follow(event);},{passive:true});
+function release(){targetX=0;targetY=0;}
+host.addEventListener('pointerup',event=>{if(event.pointerType==='touch')release();});
+host.addEventListener('pointercancel',release);
+addEventListener('blur',release);
+const loop=modelLoop((delta,reduced)=>{
+  t+=delta;
+  const blend=1-Math.exp(-delta*8);
+  x=reduced?0:x+(targetX-x)*blend;
+  y=reduced?0:y+(targetY-y)*blend;
+  shoulder.rotation.y=x*.48+(reduced?0:Math.sin(t*.4)*.105);
+  fore.rotation.z=-.35-y*.24;
+  fore.rotation.y=x*.18;
+  tool.rotation.z=-y*.13;
+  led.material.emissiveIntensity=reduced?1.2:1.2+Math.sin(t*1.7)*.4;
+  pts.rotation.y=t*.008;
+  controls.update();
+  renderer.render(scene,camera);
+},controls);
+function resize(){
+  const {clientWidth:w,clientHeight:h}=host;
+  if(!w||!h)return;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
+  loop.invalidate();
+}
 new ResizeObserver(resize).observe(host);
+resize();
+return loop;
+});
 </script>
 <script>
 const nav=document.getElementById('topnav'),navlinks=document.getElementById('navlinks'),menu=document.getElementById('menuBtn');
@@ -816,10 +907,12 @@ document.querySelectorAll('.gallery button').forEach(b=>b.addEventListener('clic
 const close=()=>lb.classList.remove('open');document.getElementById('closeLightbox').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('rover-view');
-if(host){
+nearViewport(host,async()=>{
+ const [THREE,{OrbitControls}]=await Promise.all([
+   import('three'),
+   import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js')
+ ]);
  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1521,10,24);
  const camera=new THREE.PerspectiveCamera(38,1,.1,60);camera.position.set(6,4.6,7);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.prepend(renderer.domElement);
@@ -866,13 +959,35 @@ if(host){
  const grid=new THREE.GridHelper(16,32,0x326174,0x1b3345);grid.position.y=.05;scene.add(grid);
  const halo=new THREE.Mesh(new THREE.TorusGeometry(2.65,.014,8,100),new THREE.MeshBasicMaterial({color:0x2c8892,transparent:true,opacity:.55}));halo.rotation.x=Math.PI/2;halo.position.y=.06;scene.add(halo);
  const explode=document.getElementById('roverExplode');let exploded=false;
- explode.addEventListener('click',()=>{exploded=!exploded;explode.setAttribute('aria-pressed',String(exploded));explode.textContent=exploded?'ASSEMBLED VIEW':'EXPLODED VIEW'});
- document.getElementById('roverReset').addEventListener('click',()=>{controls.reset();camera.position.set(6,4.6,7);controls.target.set(0,.9,0);controls.update();exploded=false;explode.setAttribute('aria-pressed','false');explode.textContent='EXPLODED VIEW'});
- const clock=new THREE.Clock();
- function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();controls.update();sensor.rotation.y=Math.sin(t*.45)*.08;lidar.rotation.y=t*1.7;wheels.forEach((w,i)=>{w.rotation.x+=.002*(i%2?1:-1)});upper.position.y=exploded?1.05:0;sensor.position.y=exploded?1.45:0;upper.position.x=exploded?.1:0;sensor.position.x=exploded?-.1:0;renderer.render(scene,camera)}
- function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
- new ResizeObserver(resize).observe(host);resize();render();
-}
+ explode.addEventListener('click',()=>{exploded=!exploded;explode.setAttribute('aria-pressed',String(exploded));explode.textContent=exploded?'ASSEMBLED VIEW':'EXPLODED VIEW';loop.invalidate()});
+ document.getElementById('roverReset').addEventListener('click',()=>{controls.reset();camera.position.set(6,4.6,7);controls.target.set(0,.9,0);controls.update();exploded=false;explode.setAttribute('aria-pressed','false');explode.textContent='EXPLODED VIEW';loop.invalidate()});
+ let t=0;
+ const loop=modelLoop((delta,reduced)=>{
+   t+=delta;
+   controls.update();
+   sensor.rotation.y=reduced?0:Math.sin(t*.45)*.08;
+   if(!reduced){
+     lidar.rotation.y=t*1.7;
+     wheels.forEach((wheel,index)=>{wheel.rotation.x+=delta*.12*(index%2?1:-1)});
+   }
+   upper.position.y=exploded?1.05:0;
+   sensor.position.y=exploded?1.45:0;
+   upper.position.x=exploded?.1:0;
+   sensor.position.x=exploded?-.1:0;
+   renderer.render(scene,camera);
+ },controls);
+ function resize(){
+   const {clientWidth:w,clientHeight:h}=host;
+   if(!w||!h)return;
+   camera.aspect=w/h;
+   camera.updateProjectionMatrix();
+   renderer.setSize(w,h);
+   loop.invalidate();
+ }
+ new ResizeObserver(resize).observe(host);
+ resize();
+ return loop;
+});
 </script>
 <script>
 /* Subtle 3D card response, with reduced-motion and touch fallbacks. */
@@ -1009,8 +1124,7 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
         const eased=1-(1-progress)**3;
         stats.forEach((stat,i)=>{
           const target=Number(values[i]);
-          const from=i===0?0:target-8;
-          stat.textContent=progress===1?values[i]:(from+(target-from)*eased).toFixed(i===0?2:0);
+          stat.textContent=progress===1?values[i]:(target*eased).toFixed(2);
         });
         if(progress<1)requestAnimationFrame(count);
       }
