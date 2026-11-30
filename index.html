@@ -17,6 +17,16 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+  const systemTheme = matchMedia('(prefers-color-scheme: light)');
+  let themePreference;
+  try { themePreference = localStorage.getItem('portfolio-theme'); } catch {}
+  const applyTheme = () => {
+    document.documentElement.dataset.theme = ['light','dark'].includes(themePreference)
+      ? themePreference : systemTheme.matches ? 'light' : 'dark';
+  };
+  applyTheme();
+</script>
 <style>
 :root{--bg:#070b12;--surface:#0d1521;--surface2:#111d2b;--text:#eff6ff;--muted:#98a9bd;--cyan:#61e7e4;--blue:#7c9fff;--line:rgba(180,211,238,.14);--max:1220px;--ease:cubic-bezier(.22,.75,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;line-height:1.65}
@@ -348,6 +358,94 @@ main{position:relative;z-index:1}
 }
 .award--credential img{object-fit:contain;background:#f7f9fc;border-radius:5px}.certificate-link{display:inline-block;margin-top:7px;color:var(--cyan);font-size:11px;text-decoration:underline;text-underline-offset:3px}.detail-links:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 </style>
+<style>
+:root{
+  color-scheme:dark;
+  --text:#eef6ff;--muted:#b1c3d5;--subtle:#9eb5c9;--line:#314457;
+  --surface:#101d2d;--surface2:#142438;--focus:#8dfff1;
+  --panel-radius:16px;--small-radius:8px;--section-space:clamp(58px,8vw,110px);
+  --body-size:clamp(14px,1.12vw,16px);--small-size:13px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#e9f1f5;--surface:#f8fcff;--surface2:#e6f1f6;--text:#142b3d;
+  --muted:#415b6e;--subtle:#4c6476;--line:#94acbb;--cyan:#005e59;--focus:#006763;
+}
+section{padding-block:var(--section-space)}
+.section-head{margin-bottom:clamp(21px,4vw,38px)}
+.section-head h2{font-size:clamp(32px,4.35vw,56px);letter-spacing:-.055em}
+.section-note,.hero-copy,.project-content p,.timeline-item p,.sheet-text p{font-size:var(--body-size);line-height:1.65;color:var(--muted)}
+.skill,.project,.video-card,.award,.source-tile,.contact-box{border-radius:var(--panel-radius)}
+.project-content p,.skill p,.award p,.source-tile small,.video-card p{font-size:var(--small-size);color:var(--muted)}
+.project-top .tag,.chips span,.status-badge,.pill{border-radius:var(--small-radius);color:var(--text);border-color:var(--line)}
+.project-top .status-badge{color:var(--cyan)}
+.navlinks a,.filter,.stage-hint,.stage-coordinate,.rover-hint,.scroll-cue,.sheet-kicker,.sheet-footer,.sheet-bottom{color:var(--subtle)}
+.hero-meta .metric span{color:var(--subtle)}
+.hero-actions .btn-ghost{opacity:.92}
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.nav-tools button{min-width:40px;min-height:40px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+.timeline{position:relative;border-top:0;--timeline-progress:0;--timeline-inset:16px}
+.timeline::before,.timeline::after{content:"";position:absolute;left:var(--timeline-inset);inset-block:0;width:2px;pointer-events:none;transform-origin:top}
+.timeline::before{background:var(--line)}
+.timeline::after{background:var(--cyan);transform:scaleY(var(--timeline-progress))}
+.timeline-item{position:relative;margin-left:39px;padding:22px 0;grid-template-columns:minmax(120px,175px) 1fr}
+.timeline-item::before{content:"";position:absolute;left:calc(var(--timeline-inset) - 43px);top:23px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--cyan);z-index:1}
+.timeline-logo{height:64px}
+.project-sheet{border-radius:var(--panel-radius)}
+.sheet-text .sheet-kicker{font-size:11px;letter-spacing:.09em}
+.sheet-text [hidden]{display:none!important}
+.sheet-head,.sheet-bottom{background:var(--surface)}
+.video-panel video{aspect-ratio:16/9;width:100%;height:auto}
+:root[data-theme="light"] .field-scene{background:radial-gradient(ellipse at 78% 18%,#d2ecef,transparent 55%),#e9f1f5}
+:root[data-theme="light"] .field-scene::before{background-image:linear-gradient(#487c9518 1px,transparent 1px),linear-gradient(90deg,#487c9518 1px,transparent 1px)}
+:root[data-theme="light"] .hero::before{background:linear-gradient(105deg,#edf7f9 5%,#edf7f9b0 42%,transparent 80%)}
+:root[data-theme="light"] .hero h1,:root[data-theme="light"] .hero-tagline{color:var(--text)}
+:root[data-theme="light"] .hero h1 span{color:var(--cyan)}
+:root[data-theme="light"] .nav,:root[data-theme="light"] .navlinks{background:#edf7f9f5}
+:root[data-theme="light"] :is(.skill,.project,.award,.source-tile,.contact-box,.rover-lab,.project-sheet,.sheet-text){background:var(--surface);color:var(--text)}
+:root[data-theme="light"] :is(#robot-stage,.rover-view){--subtle:#c0dbe3;--focus:#90fff0}
+:root[data-theme="light"] .btn-primary{color:#fff}
+:root[data-theme="light"] :is(.media-tag,.rover-view .rover-hint){color:#d1eef4}
+:root[data-theme="light"] .visual-fallback{color:#96eadf}
+@media(max-width:650px){
+  .timeline-item{grid-template-columns:1fr;gap:10px}
+  .nav-inner{gap:10px}
+  .nav-tools{margin-left:auto}
+  .nav-tools button{min-width:44px;min-height:44px}
+  .hero-identity h1{letter-spacing:-.06em}
+  .award{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.timeline{--timeline-progress:1!important}}
+</style>
+<style>
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.count-up{font-weight:inherit;font-variant-numeric:tabular-nums}
+.reveal.in{transition-delay:var(--reveal-delay,0ms)}
+.ros-graph{padding:18px 0 0;margin-top:20px;border-top:1px solid var(--line)}
+.ros-graph h3,.portfolio-terminal h3{margin:0 0 10px;font-size:15px;color:var(--text)}
+.graph-steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.graph-steps button,#terminalReplay,#commandPalette button{
+  border:1px solid var(--line);border-radius:var(--small-radius);background:var(--surface2);
+  color:var(--text);min-height:40px;padding:6px 10px;cursor:pointer;font:inherit;
+}
+.graph-steps button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.portfolio-terminal{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:var(--small-radius);background:var(--surface)}
+.portfolio-terminal>div,#commandPalette header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.portfolio-terminal h3{margin:0}
+.portfolio-terminal pre{min-height:6em;margin:10px 0 0;white-space:pre-wrap;font:12px/1.6 "DM Mono",monospace;color:var(--cyan)}
+#commandPalette{width:min(480px,calc(100% - 30px));max-height:min(78vh,620px);padding:20px;border:1px solid var(--line);border-radius:var(--panel-radius);background:var(--surface);color:var(--text)}
+#commandPalette::backdrop{background:#040912b8}
+#commandPalette h2{margin:0 0 10px;font-size:22px}
+#commandPalette input{width:100%;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:var(--small-radius);background:var(--bg);color:var(--text);font:inherit}
+#commandResults{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#commandResults button{width:100%;text-align:left}
+#commandResults [hidden]{display:none}
+.project:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+</style>
+<style>
+.model-unavailable{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:80%;text-align:center;color:#afc9de}
+</style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
@@ -364,7 +462,7 @@ main{position:relative;z-index:1}
 <header class="nav" id="topnav"><div class="wrap nav-inner">
 <a class="brand" href="#home">YS<i>.</i></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#recognition">Milestones</a><a href="#source-archive">Code</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="nav-cta" href="#contact">LET'S CONNECT ↗</a><button aria-label="Open menu" class="menu-btn" id="menuBtn">☰</button>
+<a class="nav-cta" href="#contact">LET'S CONNECT ↗</a><div class="nav-tools"><button type="button" id="themeToggle" aria-label="Switch color theme">◐</button><button type="button" id="commandToggle" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k">⌘ K</button><button aria-label="Open menu" class="menu-btn" id="menuBtn" aria-controls="navlinks" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="hero" id="home" style="border:0">
@@ -374,11 +472,11 @@ main{position:relative;z-index:1}
 <div class="hero-portrait-frame"><img class="hero-portrait" src="assets/innovatronics-portrait.jpg" alt="Youssef Sameh Samir wearing his Innovatronics team shirt" width="3024" height="4032" fetchpriority="high"/></div>
 <div><h1>Youssef Sameh<br/><span>Samir</span></h1><p class="hero-tagline">Robotics &amp; Embedded Systems</p></div>
 </div>
-<div class="eyebrow">Mechatronics Engineering · Cairo, Egypt</div>
-<p class="hero-copy">I’m a Mechatronics Engineering student at the Egyptian Chinese University. I build and test robot systems with <strong>ROS 2, simulation and embedded firmware</strong>.</p>
+<div class="eyebrow">Mechatronics Engineering student · Cairo, Egypt</div>
+<p class="hero-copy">I build and test robotic systems with <strong>ROS 2, simulation and embedded firmware</strong>.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↘</span></a><a class="btn btn-ghost" href="mailto:yoyosameh11@gmail.com">GET IN TOUCH ↗</a></div>
 <div class="hero-meta">
-<div class="metric"><strong>3.77<span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
+<div class="metric"><strong><b class="count-up" aria-hidden="true">3.77</b><span class="visually-hidden">3.77</span><span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
 <div class="metric"><strong>2028</strong><span>Expected Graduation</span></div>
 <div class="metric"><strong>ROS 2</strong><span>Jazzy · Gazebo · RViz</span></div>
 </div>
@@ -392,44 +490,43 @@ main{position:relative;z-index:1}
 <section data-sector="FIELD / 03" id="projects"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">SELECTED WORK</div><h2>Selected projects</h2></div><p class="section-note">Robotics, embedded systems and energy projects, with my role, tools and results.</p></div>
 <div class="filter-row"><button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="robotics">Robotics</button><button class="filter" data-filter="embedded">Embedded</button><button class="filter" data-filter="energy">Energy &amp; EV</button></div>
-<div class="projects"><article aria-label="Open project details" class="project reveal" data-category="robotics" data-project-id="chess-robot" role="button" tabindex="0"><div class="project-media"><div class="no-photo">DUAL ARM / MOVEIT / SYSTEM INTEGRATION</div><span class="media-tag">02 · IN DEVELOPMENT</span></div><div class="project-content"><div class="project-top"><span class="tag">ROBOTICS · SYSTEM INTEGRATION</span><span class="tag">ONGOING</span><span class="status-badge" data-status-for="chess-robot">IN PROGRESS</span></div><h3>Dual Robotic-Arm Chess System</h3><p>Contributing to a ROS 2 system designed around two robotic arms for chess-piece handling. Current work includes robot bringup and integration workflows, launch configurations, and connecting chess logic to robot move execution. The system remains in development.</p><div class="chips"><span>ROS 2</span><span>MoveIt</span><span>URDF / Xacro</span><span>RViz</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
-<article aria-label="Open project details" class="project reveal" data-category="robotics" data-project-id="mobile-robot" role="button" tabindex="0"><div class="project-media"><div class="no-photo">ROS 2 / GAZEBO SIMULATION</div><span class="media-tag">01 · ROBOTICS SOFTWARE</span></div><div class="project-content"><div class="project-top"><span class="tag">ROS 2 · SIMULATION</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="mobile-robot">VIEW CASE STUDY</span></div><h3>Autonomous Mobile Robot with Obstacle Avoidance</h3><p>Built and tested a differential-drive robot in ROS 2 Jazzy and Gazebo Sim. Configured ros2_control, diff_drive_controller and joint_state_broadcaster, then implemented a custom Python node that reads LiDAR LaserScan sectors and publishes velocity commands for obstacle avoidance. Created an apartment-style Gazebo environment for indoor testing.</p><div class="chips"><span>ROS 2 Jazzy</span><span>Gazebo Sim</span><span>RViz2</span><span>Python</span><span>ros2_control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
-
-<article aria-label="Open project details" class="project reveal" data-category="energy" data-project-id="voltix" role="button" tabindex="0"><div class="project-media"><img alt="Voltix solar smart battery swap station prototype" src="assets/voltix-battery-swap.jpg"/><span class="media-tag">03 · AWARD-WINNING TEAM PROJECT</span></div><div class="project-content"><div class="project-top"><span class="tag">ENERGY · IOT · EMBEDDED</span><span class="tag">1ST PLACE</span><span class="status-badge" data-status-for="voltix">VIEW CASE STUDY</span></div><h3>Voltix — Smart Hybrid Solar–Grid Battery Swap Station</h3><p>A smart EV battery swap station designed around solar PV with grid backup. I contributed to charging-slot control, controller integration and current monitoring to determine battery charging status. The team won 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p><div class="chips"><span>ESP32</span><span>IoT Dashboard</span><span>Solar PV + Grid</span><span>Slot Control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
-<article aria-label="Open project details" class="project reveal" data-category="embedded" data-project-id="medical-robot" role="button" tabindex="0"><div class="project-media"><img alt="Medical delivery line-follower robot project display" src="assets/medical-line-follower.jpg"/><span class="media-tag">04 · EMBEDDED ROBOTICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED · SENSORS · MOTION CONTROL</span><span class="tag">TEAM PROJECT</span><span class="status-badge" data-status-for="medical-robot">VIEW CASE STUDY</span></div><h3>Medical Delivery Line-Follower Robot</h3><p>Team project for a line-following medical delivery robot. My primary contribution was mechanical manufacturing and physical assembly, including supplier sourcing and practical prototyping decisions.</p><div class="chips"><span>Embedded C</span><span>Line Following</span><span>Ultrasonic</span><span>PWM</span><span>H-Bridge</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
-<article aria-label="Open project details" class="project reveal" data-category="embedded" data-project-id="vehicle-fault" role="button" tabindex="0"><div class="project-media"><div class="no-photo">DUAL ECU / VEHICLE DIAGNOSTICS</div><span class="media-tag">05 · AUTOMOTIVE ELECTRONICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED C · AUTOMOTIVE</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="vehicle-fault">VIEW CASE STUDY</span></div><h3>Vehicle Fault Detection &amp; Logging System</h3><p>Architected a dual-ECU system for real-time vehicle subsystem monitoring and fault-code logging to I²C EEPROM. Developed modular interrupt-driven UART, I²C, ADC, Timer and PWM drivers, with LM35 and ultrasonic sensing plus inter-ECU UART communication.</p><div class="chips"><span>ATmega32</span><span>Embedded C</span><span>UART</span><span>I²C EEPROM</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
-<article aria-label="Open project details" class="project reveal" data-category="energy" data-project-id="wireless-ev" role="button" tabindex="0"><div class="project-media"><img alt="Wireless EV charging project team and prototype" src="assets/wireless-ev-team.jpg"/><span class="media-tag">06 · POWER ELECTRONICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EV · RESONANT INDUCTIVE COUPLING</span><span class="tag">RECOGNITION</span><span class="status-badge" data-status-for="wireless-ev">VIEW CASE STUDY</span></div><h3>Wireless EV Charging System</h3><p>Collaborated across circuit design, component selection, sourcing, prototyping and experiments for a resonant inductive wireless power-transfer system. I also prepared project documentation and the exhibition banner.</p><div class="chips"><span>Power Electronics</span><span>IRFZ44N</span><span>LC Resonance</span><span>PCB</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
-<article aria-label="Open project details" class="project reveal" data-category="embedded" data-project-id="energy-monitor" role="button" tabindex="0"><div class="project-media"><div class="no-photo">ESP32 / ACS712 / LIVE MEASUREMENT</div><span class="media-tag">07 · MONITORING</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED · SENSING</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="energy-monitor">VIEW CASE STUDY</span></div><h3>Smart Energy Monitor</h3><p>Designed an ESP32-based energy-monitoring system using an ACS712 current sensor, including data acquisition, signal processing, calibration, testing and troubleshooting.</p><div class="chips"><span>ESP32</span><span>ACS712</span><span>Embedded C</span><span>Calibration</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<div class="projects"><article class="project reveal" data-category="energy" data-project-id="voltix"><div class="project-media"><img alt="Voltix solar smart battery swap station prototype" src="assets/voltix-battery-swap.jpg" loading="lazy" decoding="async" width="1275" height="1700"/><span class="media-tag">03 · AWARD-WINNING TEAM PROJECT</span></div><div class="project-content"><div class="project-top"><span class="tag">ENERGY · IOT · EMBEDDED</span><span class="tag">1ST PLACE</span><span class="status-badge" data-status-for="voltix">VIEW CASE STUDY</span></div><h3>Voltix — Smart Hybrid Solar–Grid Battery Swap Station</h3><p>A smart EV battery swap station designed around solar PV with grid backup. I contributed to charging-slot control, controller integration and current monitoring to determine battery charging status. The team won 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p><div class="chips"><span>ESP32</span><span>IoT Dashboard</span><span>Solar PV + Grid</span><span>Slot Control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article class="project reveal" data-category="embedded" data-project-id="vehicle-fault"><div class="project-media"><div class="no-photo">DUAL ECU / VEHICLE DIAGNOSTICS</div><span class="media-tag">05 · AUTOMOTIVE ELECTRONICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED C · AUTOMOTIVE</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="vehicle-fault">VIEW CASE STUDY</span></div><h3>Vehicle Fault Detection &amp; Logging System</h3><p>Architected a dual-ECU system for real-time vehicle subsystem monitoring and fault-code logging to I²C EEPROM. Developed modular interrupt-driven UART, I²C, ADC, Timer and PWM drivers, with LM35 and ultrasonic sensing plus inter-ECU UART communication.</p><div class="chips"><span>ATmega32</span><span>Embedded C</span><span>UART</span><span>I²C EEPROM</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article class="project reveal" data-category="robotics" data-project-id="mobile-robot"><div class="project-media"><div class="no-photo">ROS 2 / GAZEBO SIMULATION</div><span class="media-tag">01 · ROBOTICS SOFTWARE</span></div><div class="project-content"><div class="project-top"><span class="tag">ROS 2 · SIMULATION</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="mobile-robot">VIEW CASE STUDY</span></div><h3>Autonomous Mobile Robot with Obstacle Avoidance</h3><p>Built and tested a differential-drive robot in ROS 2 Jazzy and Gazebo Sim. Configured ros2_control, diff_drive_controller and joint_state_broadcaster, then implemented a custom Python node that reads LiDAR LaserScan sectors and publishes velocity commands for obstacle avoidance. Created an apartment-style Gazebo environment for indoor testing.</p><div class="chips"><span>ROS 2 Jazzy</span><span>Gazebo Sim</span><span>RViz2</span><span>Python</span><span>ros2_control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article class="project reveal" data-category="energy" data-project-id="wireless-ev"><div class="project-media"><img alt="Wireless EV charging project team and prototype" src="assets/wireless-ev-team.jpg" loading="lazy" decoding="async" width="1700" height="1275"/><span class="media-tag">06 · POWER ELECTRONICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EV · RESONANT INDUCTIVE COUPLING</span><span class="tag">RECOGNITION</span><span class="status-badge" data-status-for="wireless-ev">VIEW CASE STUDY</span></div><h3>Wireless EV Charging System</h3><p>Collaborated across circuit design, component selection, sourcing, prototyping and experiments for a resonant inductive wireless power-transfer system. I also prepared project documentation and the exhibition banner.</p><div class="chips"><span>Power Electronics</span><span>IRFZ44N</span><span>LC Resonance</span><span>PCB</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article class="project reveal" data-category="embedded" data-project-id="medical-robot"><div class="project-media"><img alt="Medical delivery line-follower robot project display" src="assets/medical-line-follower.jpg" loading="lazy" decoding="async" width="1275" height="1700"/><span class="media-tag">04 · EMBEDDED ROBOTICS</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED · SENSORS · MOTION CONTROL</span><span class="tag">TEAM PROJECT</span><span class="status-badge" data-status-for="medical-robot">VIEW CASE STUDY</span></div><h3>Medical Delivery Line-Follower Robot</h3><p>Team project for a line-following medical delivery robot. My primary contribution was mechanical manufacturing and physical assembly, including supplier sourcing and practical prototyping decisions.</p><div class="chips"><span>Embedded C</span><span>Line Following</span><span>Ultrasonic</span><span>PWM</span><span>H-Bridge</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article class="project reveal" data-category="embedded" data-project-id="energy-monitor"><div class="project-media"><div class="no-photo">ESP32 / ACS712 / LIVE MEASUREMENT</div><span class="media-tag">07 · MONITORING</span></div><div class="project-content"><div class="project-top"><span class="tag">EMBEDDED · SENSING</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="energy-monitor">VIEW CASE STUDY</span></div><h3>Smart Energy Monitor</h3><p>Designed an ESP32-based energy-monitoring system using an ACS712 current sensor, including data acquisition, signal processing, calibration, testing and troubleshooting.</p><div class="chips"><span>ESP32</span><span>ACS712</span><span>Embedded C</span><span>Calibration</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
+<article class="project reveal" data-category="robotics" data-project-id="chess-robot"><div class="project-media"><div class="no-photo">DUAL ARM / MOVEIT / SYSTEM INTEGRATION</div><span class="media-tag">02 · IN DEVELOPMENT</span></div><div class="project-content"><div class="project-top"><span class="tag">ROBOTICS · SYSTEM INTEGRATION</span><span class="tag">ONGOING</span><span class="status-badge" data-status-for="chess-robot">IN PROGRESS</span></div><h3>Dual Robotic-Arm Chess System</h3><p>Contributing to a ROS 2 system designed around two robotic arms for chess-piece handling. Current work includes robot bringup and integration workflows, launch configurations, and connecting chess logic to robot move execution. The system remains in development.</p><div class="chips"><span>ROS 2</span><span>MoveIt</span><span>URDF / Xacro</span><span>RViz</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
 </div>
 <div class="video-panel">
-<div class="video-card" id="vehicle-diagnostics-demo"><video controls playsinline preload="metadata" aria-label="Vehicle Fault Detection and Logging demonstration"><source src="media/vehicle-diagnostics-demo.mp4" type="video/mp4"/><a href="media/vehicle-diagnostics-demo.mp4">Open the vehicle diagnostics demo video</a></video><h3>Vehicle Fault Detection &amp; Logging — Demo</h3><p>Recording from the original dual-ECU project submission.</p></div>
-<div class="video-card"><video controls="" playsinline="" poster="assets/wireless-ev-team.jpg" preload="metadata"><source src="media/wireless-ev-prototype.mp4" type="video/mp4"/></video><h3>Wireless EV Charging — Prototype Walkthrough</h3><p>Short clip of the physical project model supplied for the portfolio.</p></div>
-<div class="video-card"><img alt="Excellence in Applied Electromagnetics award poster" src="assets/electromagnetics-award.jpg" style="width:100%;max-height:330px;object-fit:cover"/><h3>Project Recognition</h3><p>Team recognition poster for Excellence in Applied Electromagnetics.</p></div>
+<div class="video-card" id="vehicle-diagnostics-demo"><video controls playsinline preload="none" aria-label="Vehicle Fault Detection and Logging demonstration"><source src="media/vehicle-diagnostics-demo.mp4" type="video/mp4"/><a href="media/vehicle-diagnostics-demo.mp4">Open the vehicle diagnostics demo video</a></video><h3>Vehicle Fault Detection &amp; Logging — Demo</h3><p>Recording from the original dual-ECU project submission.</p></div>
+<div class="video-card"><video controls="" playsinline="" poster="assets/wireless-ev-team.jpg" preload="none"><source src="media/wireless-ev-prototype.mp4" type="video/mp4"/></video><h3>Wireless EV Charging — Prototype Walkthrough</h3><p>Short clip of the physical project model supplied for the portfolio.</p></div>
+<div class="video-card"><img alt="Excellence in Applied Electromagnetics award poster" src="assets/electromagnetics-award.jpg" style="width:100%;max-height:330px;object-fit:cover" loading="lazy" decoding="async" width="1080" height="1080"/><h3>Project Recognition</h3><p>Team recognition poster for Excellence in Applied Electromagnetics.</p></div>
 </div>
 </div></section>
 <section data-sector="OPS / 04" id="experience"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">EXPERIENCE &amp; DEVELOPMENT</div><h2>Experience</h2></div><p class="section-note">Team projects, industry training and manufacturing experience.</p></div>
 <div class="timeline reveal">
-<div class="timeline-item"><div class="timeline-date">2026 — Present</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-roar.jpg" alt="" width="108" height="64" loading="lazy"/><div><h3>ASU ROAR — Operations Management Team</h3><div class="role">Operations Sub-team Member · Ain Shams University Rover Team</div></div></div><p>Recently joined the Operations Management sub-team. I am currently getting involved and learning the team's workflow; specific responsibilities and any leadership role are still to be confirmed.</p><span class="pill">Recently joined · Role developing</span></div></div>
-<div class="timeline-item"><div class="timeline-date">2025 — Present</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-innovatronics.png" alt="" width="108" height="64" loading="lazy"/><div><h3>Innovatronics — Egyptian Chinese University</h3><div class="role">Team Member · Voltix Project</div></div></div><p>Contributed to the embedded / IoT side of Voltix, focusing on charging-slot control, ESP32 dashboard integration, and sensor / actuator integration. The project earned 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p></div></div>
-<div class="timeline-item"><div class="timeline-date">29 Jun — 29 Jul 2025</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-eri.png" alt="" width="108" height="64" loading="lazy"/><div><h3>Electronics Research Institute (ERI)</h3><div class="role">Summer Training · Classic Control Systems</div></div></div><p>Completed a four-week training program covering classic control systems, photovoltaic systems, sensors and instrumentation, with exposure to PCB manufacturing, e-waste and 3D design / printing.</p></div></div>
-<div class="timeline-item"><div class="timeline-date">Sep 2024</div><div><div class="timeline-organization"><img class="timeline-logo timeline-logo--corona" src="assets/experience-corona.png" alt="" width="108" height="64" loading="lazy"/><div><h3>Corona Company</h3><div class="role">Manufacturing Intern · One Month</div></div></div><p>Gained practical exposure to industrial manufacturing processes, quality-control practices and production workflows.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">2026 — Present</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-roar.jpg" alt="" width="108" height="64" loading="lazy" decoding="async"/><div><h3>ASU ROAR — Operations Management Team</h3><div class="role">Operations Sub-team Member · Ain Shams University Rover Team</div></div></div><p>I’m getting familiar with the Operations sub-team’s workflow.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">2025 — Present</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-innovatronics.png" alt="" width="108" height="64" loading="lazy" decoding="async"/><div><h3>Innovatronics — Egyptian Chinese University</h3><div class="role">Team Member · Voltix Project</div></div></div><p>Contributed to the embedded / IoT side of Voltix, focusing on charging-slot control, ESP32 dashboard integration, and sensor / actuator integration. The project earned 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">29 Jun — 29 Jul 2025</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-eri.png" alt="" width="108" height="64" loading="lazy" decoding="async"/><div><h3>Electronics Research Institute (ERI)</h3><div class="role">Summer Training · Classic Control Systems</div></div></div><p>Completed a four-week training program covering classic control systems, photovoltaic systems, sensors and instrumentation, with exposure to PCB manufacturing, e-waste and 3D design / printing.</p></div></div>
+<div class="timeline-item"><div class="timeline-date">Sep 2024</div><div><div class="timeline-organization"><img class="timeline-logo timeline-logo--corona" src="assets/experience-corona.png" alt="" width="108" height="64" loading="lazy" decoding="async"/><div><h3>Corona Company</h3><div class="role">Manufacturing Intern · One Month</div></div></div><p>Gained practical exposure to industrial manufacturing processes, quality-control practices and production workflows.</p></div></div>
 </div>
 </div></section>
 <section data-sector="LOG / 05" id="recognition"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">RECOGNITION &amp; TRAINING</div><h2>Awards &amp; certificates</h2></div><p class="section-note">Competition results and completed training.</p></div>
 <div class="award-grid reveal">
-<article class="award"><img alt="Voltix project display" src="assets/voltix-battery-swap.jpg"/><div><h3>1st Place — Energy &amp; Sustainability</h3><p>Made in ECU · Entrepreneurship &amp; Innovation Day · Innovatronics / Voltix team project.</p></div></article>
-<article class="award"><img alt="Excellence in Applied Electromagnetics poster" src="assets/electromagnetics-award.jpg"/><div><h3>Excellence in Applied Electromagnetics</h3><p>Recognition for the wireless EV charging project using resonant inductive coupling.</p></div></article>
-<article class="award"><img alt="ERI Summer Training 2025 certificate" src="assets/eri-certificate.jpg"/><div><h3>Electronics Research Institute — Summer Training</h3><p>Classic Control Systems · 29 June–29 July 2025 · Four weeks.</p></div></article>
-<article class="award award--credential"><a href="assets/certificate-embedded-systems.jpg" target="_blank" rel="noopener" aria-label="Open Standard Embedded Systems Diploma certificate"><img src="assets/certificate-embedded-systems.jpg" alt="" width="145" height="125" loading="lazy"/></a><div><h3>Standard Embedded Systems Diploma</h3><p>Edges For Training · September 2025 · 14 weeks</p><a class="certificate-link" href="assets/certificate-embedded-systems.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></article><article class="award award--credential"><a href="assets/certificate-linux-administration.jpg" target="_blank" rel="noopener" aria-label="Open Linux Administration Course certificate"><img src="assets/certificate-linux-administration.jpg" alt="" width="145" height="125" loading="lazy"/></a><div><h3>Linux Administration Course</h3><p>Edges For Training · July 2026 · 6 weeks</p><a class="certificate-link" href="assets/certificate-linux-administration.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></article>
+<article class="award"><img alt="Voltix project display" src="assets/voltix-battery-swap.jpg" loading="lazy" decoding="async" width="1275" height="1700"/><div><h3>1st Place — Energy &amp; Sustainability</h3><p>Made in ECU · Entrepreneurship &amp; Innovation Day · Innovatronics / Voltix team project.</p></div></article>
+<article class="award"><img alt="Excellence in Applied Electromagnetics poster" src="assets/electromagnetics-award.jpg" loading="lazy" decoding="async" width="1080" height="1080"/><div><h3>Excellence in Applied Electromagnetics</h3><p>Recognition for the wireless EV charging project using resonant inductive coupling.</p></div></article>
+<article class="award"><img alt="ERI Summer Training 2025 certificate" src="assets/eri-certificate.jpg" loading="lazy" decoding="async" width="1700" height="1208"/><div><h3>Electronics Research Institute — Summer Training</h3><p>Classic Control Systems · 29 June–29 July 2025 · Four weeks.</p></div></article>
+<article class="award award--credential"><a href="assets/certificate-embedded-systems.jpg" target="_blank" rel="noopener" aria-label="Open Standard Embedded Systems Diploma certificate"><img src="assets/certificate-embedded-systems.jpg" alt="" width="145" height="125" loading="lazy" decoding="async"/></a><div><h3>Standard Embedded Systems Diploma</h3><p>Edges For Training · September 2025 · 14 weeks</p><a class="certificate-link" href="assets/certificate-embedded-systems.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></article><article class="award award--credential"><a href="assets/certificate-linux-administration.jpg" target="_blank" rel="noopener" aria-label="Open Linux Administration Course certificate"><img src="assets/certificate-linux-administration.jpg" alt="" width="145" height="125" loading="lazy" decoding="async"/></a><div><h3>Linux Administration Course</h3><p>Edges For Training · July 2026 · 6 weeks</p><a class="certificate-link" href="assets/certificate-linux-administration.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></article>
 </div>
 </div></section>
-<section data-sector="CODE / 09" id="source-archive"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SOURCE CODE</div><h2>Code &amp; coursework.</h2></div></div><div class="source-grid"><a class="source-tile reveal" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" rel="noopener noreferrer" target="_blank"><strong>Vehicle Fault Detection &amp; Logging</strong><small>Dual-ECU AVR firmware, Proteus simulation and demo.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/embedded-c-coursework" rel="noopener noreferrer" target="_blank"><strong>Embedded C Coursework</strong><small>Student records, AVR stopwatch, smart home and parking assist.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/linux-administration-capstone" rel="noopener noreferrer" target="_blank"><img src="assets/linux-capstone-build.png" alt="Terminal screenshot showing the Linux capstone building with GNU Make and running its sample program" loading="lazy" decoding="async"/><strong>Linux Administration Capstone</strong><small>GNU Make, CMake, C libraries and process programming.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a></div></div></section>
+<section data-sector="CODE / 09" id="source-archive"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SOURCE CODE</div><h2>Code &amp; coursework.</h2></div></div><div class="source-grid"><a class="source-tile reveal" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" rel="noopener noreferrer" target="_blank"><strong>Vehicle Fault Detection &amp; Logging</strong><small>Dual-ECU AVR firmware, Proteus simulation and demo.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/embedded-c-coursework" rel="noopener noreferrer" target="_blank"><strong>Embedded C Coursework</strong><small>Student records, AVR stopwatch, smart home and parking assist.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/linux-administration-capstone" rel="noopener noreferrer" target="_blank"><img src="assets/linux-capstone-build.png" alt="Terminal screenshot showing the Linux capstone building with GNU Make and running its sample program" loading="lazy" decoding="async" width="1907" height="1188"/><strong>Linux Administration Capstone</strong><small>GNU Make, CMake, C libraries and process programming.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a></div></div></section>
 <section data-sector="SYS / 01" id="about"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">THE ENGINEER</div><h2>About me</h2></div><p class="section-note">A practical engineering mindset: understand the system, build the parts, integrate the whole, and debug until it works.</p></div>
 <div class="about-grid reveal">
-<div class="portrait-frame"><img alt="Youssef Sameh Samir portrait" src="assets/youssef-portrait.jpg"/><span class="portrait-stamp">Y. SAMEH / ROBOTICS &amp; MECHATRONICS</span></div>
+<div class="portrait-frame"><img alt="Youssef Sameh Samir portrait" src="assets/youssef-portrait.jpg" loading="lazy" decoding="async" width="1267" height="1800"/><span class="portrait-stamp">Y. SAMEH / ROBOTICS &amp; MECHATRONICS</span></div>
 <div class="about-copy">
 <p>I'm pursuing a <strong>B.Sc. in Mechatronics Engineering at the Egyptian Chinese University (ECU)</strong>. My foundation is in embedded C/C++, microcontrollers, sensors, motor control and power electronics, and I'm developing that foundation into robotics software and autonomous systems.</p>
 <p>I enjoy the full engineering loop — from understanding a problem and selecting components to writing firmware, integrating hardware and software, simulating behavior, and troubleshooting real system issues. My work includes ROS 2 robot simulation, a dual-arm chess system in development, automotive diagnostics, EV charging and embedded robotics.</p>
@@ -467,11 +564,11 @@ main{position:relative;z-index:1}
 <section data-sector="ARCHIVE / 06" id="gallery"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">FIELD NOTES</div><h2>Project gallery</h2></div><p class="section-note">Actual supplied photos from project exhibitions, team work and training — not stock imagery.</p></div>
 <div class="gallery reveal">
-<button data-full="assets/voltix-battery-swap.jpg"><img alt="Youssef beside Voltix smart solar battery swap station" src="assets/voltix-battery-swap.jpg"/><span class="caption">Voltix · Smart Solar Battery Swap Station</span></button>
-<button data-full="assets/medical-line-follower.jpg"><img alt="Medical delivery robot display" src="assets/medical-line-follower.jpg"/><span class="caption">Medical Delivery Robot</span></button>
-<button data-full="assets/wireless-ev-team.jpg"><img alt="Wireless EV charging project team" src="assets/wireless-ev-team.jpg"/><span class="caption">Wireless EV Charging Team</span></button>
-<button data-full="assets/electromagnetics-award.jpg"><img alt="Electromagnetics award poster" src="assets/electromagnetics-award.jpg"/><span class="caption">Electromagnetics Recognition</span></button>
-<button data-full="assets/eri-certificate.jpg"><img alt="ERI certificate" src="assets/eri-certificate.jpg"/><span class="caption">ERI Summer Training Certificate</span></button>
+<button data-full="assets/voltix-battery-swap.jpg"><img alt="Youssef beside Voltix smart solar battery swap station" src="assets/voltix-battery-swap.jpg" loading="lazy" decoding="async" width="1275" height="1700"/><span class="caption">Voltix · Smart Solar Battery Swap Station</span></button>
+<button data-full="assets/medical-line-follower.jpg"><img alt="Medical delivery robot display" src="assets/medical-line-follower.jpg" loading="lazy" decoding="async" width="1275" height="1700"/><span class="caption">Medical Delivery Robot</span></button>
+<button data-full="assets/wireless-ev-team.jpg"><img alt="Wireless EV charging project team" src="assets/wireless-ev-team.jpg" loading="lazy" decoding="async" width="1700" height="1275"/><span class="caption">Wireless EV Charging Team</span></button>
+<button data-full="assets/electromagnetics-award.jpg"><img alt="Electromagnetics award poster" src="assets/electromagnetics-award.jpg" loading="lazy" decoding="async" width="1080" height="1080"/><span class="caption">Electromagnetics Recognition</span></button>
+<button data-full="assets/eri-certificate.jpg"><img alt="ERI certificate" src="assets/eri-certificate.jpg" loading="lazy" decoding="async" width="1700" height="1208"/><span class="caption">ERI Summer Training Certificate</span></button>
 </div>
 </div></section>
 <section data-sector="CONNECT / 07" id="contact"><div class="wrap">
@@ -479,14 +576,91 @@ main{position:relative;z-index:1}
 <div class="contact-actions"><a class="btn btn-primary" href="mailto:yoyosameh11@gmail.com">EMAIL ME ↗</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/youssef-sameh2311/" rel="noreferrer" target="_blank">LINKEDIN ↗</a><a class="btn btn-ghost" href="https://github.com/yoyo-2311" rel="noreferrer" target="_blank">GITHUB ↗</a></div></div>
 </div></section>
 </main>
+<dialog id="commandPalette" aria-labelledby="commandTitle">
+  <header><h2 id="commandTitle">Go to section</h2><button id="commandClose" type="button" aria-label="Close command palette">✕</button></header>
+  <label for="commandSearch">Search sections</label>
+  <input type="search" id="commandSearch" autocomplete="off" autofocus>
+  <ul id="commandResults"></ul>
+  <p id="commandEmpty" role="status" hidden>No matching sections.</p>
+</dialog>
 <footer class="wrap footer"><span>© 2026 YOUSSEF SAMEH SAMIR</span><span>ROBOTICS SOFTWARE · EMBEDDED SYSTEMS · MECHATRONICS</span><a href="#home">BACK TO TOP ↑</a></footer>
-<div aria-hidden="true" class="project-overlay" id="projectOverlay"><div aria-labelledby="detailTitle" aria-modal="true" class="project-sheet" role="dialog" tabindex="-1"><div class="sheet-head"><span>PROJECT FILE / ENGINEERING CASE STUDY</span><button aria-label="Close project details" id="closeProject" type="button">CLOSE ✕</button></div><div class="sheet-body"><div id="detailMedia"></div><div class="sheet-text"><div class="chips" id="detailTags"></div><h2 id="detailTitle"></h2><div class="sheet-kicker">OVERVIEW</div><p id="detailDescription"></p><div class="sheet-kicker">TECHNOLOGY STACK</div><div class="chips" id="detailStack"></div><div class="sheet-kicker">MY CONTRIBUTION</div><p class="detail-point" id="detailRole"></p><div class="sheet-kicker">ENGINEERING CHALLENGE</div><p class="detail-point" id="detailChallenge"></p><div class="sheet-kicker">APPROACH</div><p class="detail-point" id="detailApproach"></p><div class="sheet-kicker">RESULT / CURRENT STATE</div><p class="detail-point" id="detailOutcome"></p><div class="sheet-kicker">NEXT MILESTONE</div><p class="detail-point" id="detailNext"></p><div class="detail-links" id="detailVehicleLinks" hidden><a class="btn btn-primary" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" target="_blank" rel="noopener">View source</a><a class="btn btn-ghost" href="#vehicle-diagnostics-demo">Watch demo</a></div><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
-<div class="lightbox" id="lightbox"><button id="closeLightbox">CLOSE ✕</button><img alt="Expanded project photograph" id="lightboxImg"/></div>
+<div aria-hidden="true" class="project-overlay" id="projectOverlay"><div aria-labelledby="detailTitle" aria-modal="true" class="project-sheet" role="dialog" tabindex="-1"><div class="sheet-head"><span>PROJECT FILE / ENGINEERING CASE STUDY</span><button aria-label="Close project details" id="closeProject" type="button">CLOSE ✕</button></div><div class="sheet-body"><div id="detailMedia"></div><div class="sheet-text"><div class="chips" id="detailTags"></div><h2 id="detailTitle"></h2><div class="sheet-kicker">OVERVIEW</div><p id="detailDescription"></p><div class="sheet-kicker">TECHNOLOGY STACK</div><div class="chips" id="detailStack"></div><div class="sheet-kicker">MY CONTRIBUTION</div><p class="detail-point" id="detailRole"></p><div class="sheet-kicker">ENGINEERING CHALLENGE</div><p class="detail-point" id="detailChallenge"></p><div class="sheet-kicker">APPROACH</div><p class="detail-point" id="detailApproach"></p><div class="sheet-kicker">RESULT / CURRENT STATE</div><p class="detail-point" id="detailOutcome"></p><div class="sheet-kicker">NEXT MILESTONE</div><p class="detail-point" id="detailNext"></p><section id="detailRosGraph" class="ros-graph" aria-label="Obstacle avoidance data flow" hidden>
+  <h3>ROS 2 data flow</h3>
+  <div class="graph-steps" role="group" aria-label="Select a component">
+    <button type="button" data-graph-step="0" aria-pressed="true">LiDAR LaserScan</button>
+    <button type="button" data-graph-step="1" aria-pressed="false">Python node</button>
+    <button type="button" data-graph-step="2" aria-pressed="false">Velocity commands</button>
+    <button type="button" data-graph-step="3" aria-pressed="false">diff_drive_controller</button>
+  </div>
+  <p id="graphExplanation" aria-live="polite">The LiDAR supplies LaserScan readings from the simulated indoor environment.</p><div class="portfolio-terminal">
+  <div><h3>Project terminal</h3><button type="button" id="terminalReplay">Replay</button></div>
+  <pre aria-hidden="true" id="terminalOutput">$ ros2
+ROS 2 Jazzy · Gazebo Sim · RViz2
+LiDAR LaserScan → Python node → velocity commands</pre>
+  <p class="visually-hidden">ROS 2 Jazzy, Gazebo Sim and RViz2. The Python node reads LiDAR LaserScan data and publishes velocity commands.</p>
+</div>
+</section><div class="detail-links" id="detailVehicleLinks" hidden><a class="btn btn-primary" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" target="_blank" rel="noopener">View source</a><a class="btn btn-ghost" href="#vehicle-diagnostics-demo">Watch demo</a></div><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Project photograph" aria-modal="true" aria-hidden="true"><button id="closeLightbox" type="button">CLOSE ✕</button><div id="lightboxMedia"></div></div>
+<script>
+function nearViewport(host, initialize) {
+  let controller, pending=false, near=false;
+  async function update() {
+    if(controller){controller.setVisible(near&&!document.hidden);return;}
+    if(!near||document.hidden||pending)return;
+    pending=true;
+    try {
+      controller=await initialize();
+      controller.setVisible(near&&!document.hidden);
+    } catch {
+      const message=document.createElement('p');
+      message.className='model-unavailable';
+      message.textContent='3D preview is unavailable in this browser.';
+      host.querySelector(':scope > .stage-hint, :scope > .rover-hint')?.replaceWith(message);
+    }
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{near=entry.isIntersecting;update();},{rootMargin:'120px'}).observe(host);
+  }else{near=true;update();}
+  document.addEventListener('visibilitychange',update);
+}
+function modelLoop(render, controls) {
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false, frame=0, lastTime;
+  function draw(now){
+    frame=0;
+    if(!visible)return;
+    const elapsed=lastTime===undefined?0:Math.min((now-lastTime)/1000,.05);
+    lastTime=now;
+    render(motion.matches?0:elapsed,motion.matches);
+    if(!motion.matches&&!frame)invalidate();
+  }
+  function invalidate(){
+    if(visible&&!frame)frame=requestAnimationFrame(draw);
+  }
+  controls.addEventListener('change',invalidate);
+  function updateMotion(){
+    controls.enableDamping=!motion.matches;
+    invalidate();
+  }
+  motion.addEventListener('change',updateMotion);
+  updateMotion();
+  function setVisible(value){
+    if(visible===value)return;
+    visible=value;
+    lastTime=undefined;
+    if(visible)invalidate();
+    else{cancelAnimationFrame(frame);frame=0;}
+  }
+  return {invalidate,setVisible};
+}
+</script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-
 const host=document.getElementById('robot-stage');
+nearViewport(host,async()=>{
+ const [THREE,{OrbitControls}]=await Promise.all([
+   import('three'),
+   import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js')
+ ]);
 const scene=new THREE.Scene();
 scene.fog=new THREE.FogExp2(0x070b12,.055);
 const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);
@@ -534,16 +708,83 @@ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,.012,8,160),new THREE.Mesh
 // Fine ambient particles
 const count=420,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=Math.random()*7;positions[i*3+2]=(Math.random()-.5)*9}
 const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x63d9df,size:.018,transparent:true,opacity:.6}));scene.add(pts);
-let t=0;
-function animate(){requestAnimationFrame(animate);t+=.008;shoulder.rotation.y=Math.sin(t*.65)*.22;fore.rotation.z=-.35+Math.sin(t*.9)*.13;fore.rotation.y=Math.sin(t*.45)*.18;tool.rotation.z=Math.sin(t*1.2)*.08;led.material.emissiveIntensity=1.2+Math.sin(t*3)*.6;pts.rotation.y=t*.012;controls.update();renderer.render(scene,camera)}
-animate();
-const resize=()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
+let t=0, x=0, y=0, targetX=0, targetY=0;
+function follow(event){
+  const bounds=host.getBoundingClientRect();
+  targetX=Math.max(-1,Math.min(1,(event.clientX-bounds.left)/bounds.width*2-1));
+  targetY=Math.max(-1,Math.min(1,(event.clientY-bounds.top)/bounds.height*2-1));
+}
+addEventListener('pointermove',event=>{if(event.pointerType==='mouse')follow(event);},{passive:true});
+host.addEventListener('pointermove',event=>{if(event.pointerType==='touch')follow(event);},{passive:true});
+function release(){targetX=0;targetY=0;}
+host.addEventListener('pointerup',event=>{if(event.pointerType==='touch')release();});
+host.addEventListener('pointercancel',release);
+addEventListener('blur',release);
+const loop=modelLoop((delta,reduced)=>{
+  t+=delta;
+  const blend=1-Math.exp(-delta*8);
+  x=reduced?0:x+(targetX-x)*blend;
+  y=reduced?0:y+(targetY-y)*blend;
+  shoulder.rotation.y=x*.48+(reduced?0:Math.sin(t*.4)*.105);
+  fore.rotation.z=-.35-y*.24;
+  fore.rotation.y=x*.18;
+  tool.rotation.z=-y*.13;
+  led.material.emissiveIntensity=reduced?1.2:1.2+Math.sin(t*1.7)*.4;
+  pts.rotation.y=t*.008;
+  controls.update();
+  renderer.render(scene,camera);
+},controls);
+function resize(){
+  const {clientWidth:w,clientHeight:h}=host;
+  if(!w||!h)return;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
+  loop.invalidate();
+}
 new ResizeObserver(resize).observe(host);
+resize();
+return loop;
+});
 </script>
 <script>
 const nav=document.getElementById('topnav'),navlinks=document.getElementById('navlinks'),menu=document.getElementById('menuBtn');
-menu.addEventListener('click',()=>navlinks.classList.toggle('open'));
-navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+function setMenu(open){
+  navlinks.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+menu.addEventListener('click',()=>setMenu(!navlinks.classList.contains('open')));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+menu.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
+const themeToggle=document.getElementById('themeToggle');
+function updateTheme(){
+  applyTheme();
+  const light=document.documentElement.dataset.theme==='light';
+  themeToggle.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  themeToggle.textContent=light?'☾':'☀';
+}
+themeToggle.addEventListener('click',()=>{
+  themePreference=document.documentElement.dataset.theme==='light'?'dark':'light';
+  try { localStorage.setItem('portfolio-theme',themePreference); } catch {}
+  updateTheme();
+});
+systemTheme.addEventListener('change',updateTheme);
+updateTheme();
+const timeline=document.querySelector('.timeline');
+let timelineFrame=0;
+function updateTimeline(){
+  if(timelineFrame)return;
+  timelineFrame=requestAnimationFrame(()=>{
+    timelineFrame=0;
+    const {top,height}=timeline.getBoundingClientRect();
+    const progress=Math.min(1,Math.max(0,(innerHeight*.72-top)/Math.max(1,height)));
+    timeline.style.setProperty('--timeline-progress',progress);
+  });
+}
+addEventListener('scroll',updateTimeline,{passive:true});
+addEventListener('resize',updateTimeline);
+updateTimeline();
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const field=document.querySelector('.field-scene');
 const fieldRovers=[...field.querySelectorAll('.field-rover')];
@@ -627,6 +868,8 @@ if('IntersectionObserver' in window && !reducedMotion.matches){
     });
   },{rootMargin:'0px 0px -6% 0px'});
   revealTargets.forEach(target=>{
+    const siblings=Array.from(target.parentElement.children).filter(node=>node.matches('.reveal,.section-head'));
+    target.style.setProperty('--reveal-delay',Math.min(siblings.indexOf(target),4)*55+'ms');
     target.classList.add('reveal','motion-pending');
     revealObserver.observe(target);
   });
@@ -660,15 +903,50 @@ filters.forEach(button=>{
     });
   });
 });
-const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lightboxImg');
-document.querySelectorAll('.gallery button').forEach(b=>b.addEventListener('click',()=>{lbimg.src=b.dataset.full;lb.classList.add('open')}));
-const close=()=>lb.classList.remove('open');document.getElementById('closeLightbox').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const lightbox=document.getElementById('lightbox');
+const lightboxMedia=document.getElementById('lightboxMedia');
+const lightboxClose=document.getElementById('closeLightbox');
+const main=document.querySelector('main');
+const siteHeader=document.querySelector('.nav');
+const backgroundControl=document.querySelector('.field-motion-button');
+function setContentInert(inert){
+  [main,siteHeader,backgroundControl].forEach(element=>element.inert=inert);
+}
+let galleryTrigger;
+document.querySelectorAll('.gallery button').forEach(button=>button.addEventListener('click',()=>{
+  galleryTrigger=button;
+  const image=document.createElement('img');
+  image.src=button.dataset.full;
+  image.alt=button.querySelector('img')?.alt||'Project photograph';
+  lightboxMedia.replaceChildren(image);
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setContentInert(true);
+  lightboxClose.focus();
+}));
+function closeLightbox(){
+  if(!lightbox.classList.contains('open'))return;
+  setContentInert(false);
+  galleryTrigger?.focus();
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+lightboxClose.addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox()});
+lightbox.addEventListener('keydown',event=>{
+  if(event.key==='Escape')closeLightbox();
+  if(event.key==='Tab'){event.preventDefault();lightboxClose.focus();}
+});
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('rover-view');
-if(host){
+nearViewport(host,async()=>{
+ const [THREE,{OrbitControls}]=await Promise.all([
+   import('three'),
+   import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js')
+ ]);
  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1521,10,24);
  const camera=new THREE.PerspectiveCamera(38,1,.1,60);camera.position.set(6,4.6,7);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.prepend(renderer.domElement);
@@ -715,13 +993,35 @@ if(host){
  const grid=new THREE.GridHelper(16,32,0x326174,0x1b3345);grid.position.y=.05;scene.add(grid);
  const halo=new THREE.Mesh(new THREE.TorusGeometry(2.65,.014,8,100),new THREE.MeshBasicMaterial({color:0x2c8892,transparent:true,opacity:.55}));halo.rotation.x=Math.PI/2;halo.position.y=.06;scene.add(halo);
  const explode=document.getElementById('roverExplode');let exploded=false;
- explode.addEventListener('click',()=>{exploded=!exploded;explode.setAttribute('aria-pressed',String(exploded));explode.textContent=exploded?'ASSEMBLED VIEW':'EXPLODED VIEW'});
- document.getElementById('roverReset').addEventListener('click',()=>{controls.reset();camera.position.set(6,4.6,7);controls.target.set(0,.9,0);controls.update();exploded=false;explode.setAttribute('aria-pressed','false');explode.textContent='EXPLODED VIEW'});
- const clock=new THREE.Clock();
- function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();controls.update();sensor.rotation.y=Math.sin(t*.45)*.08;lidar.rotation.y=t*1.7;wheels.forEach((w,i)=>{w.rotation.x+=.002*(i%2?1:-1)});upper.position.y=exploded?1.05:0;sensor.position.y=exploded?1.45:0;upper.position.x=exploded?.1:0;sensor.position.x=exploded?-.1:0;renderer.render(scene,camera)}
- function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
- new ResizeObserver(resize).observe(host);resize();render();
-}
+ explode.addEventListener('click',()=>{exploded=!exploded;explode.setAttribute('aria-pressed',String(exploded));explode.textContent=exploded?'ASSEMBLED VIEW':'EXPLODED VIEW';loop.invalidate()});
+ document.getElementById('roverReset').addEventListener('click',()=>{controls.reset();camera.position.set(6,4.6,7);controls.target.set(0,.9,0);controls.update();exploded=false;explode.setAttribute('aria-pressed','false');explode.textContent='EXPLODED VIEW';loop.invalidate()});
+ let t=0;
+ const loop=modelLoop((delta,reduced)=>{
+   t+=delta;
+   controls.update();
+   sensor.rotation.y=reduced?0:Math.sin(t*.45)*.08;
+   if(!reduced){
+     lidar.rotation.y=t*1.7;
+     wheels.forEach((wheel,index)=>{wheel.rotation.x+=delta*.12*(index%2?1:-1)});
+   }
+   upper.position.y=exploded?1.05:0;
+   sensor.position.y=exploded?1.45:0;
+   upper.position.x=exploded?.1:0;
+   sensor.position.x=exploded?-.1:0;
+   renderer.render(scene,camera);
+ },controls);
+ function resize(){
+   const {clientWidth:w,clientHeight:h}=host;
+   if(!w||!h)return;
+   camera.aspect=w/h;
+   camera.updateProjectionMatrix();
+   renderer.setSize(w,h);
+   loop.invalidate();
+ }
+ new ResizeObserver(resize).observe(host);
+ resize();
+ return loop;
+});
 </script>
 <script>
 /* Subtle 3D card response, with reduced-motion and touch fallbacks. */
@@ -733,9 +1033,78 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefe
 }
 </script>
 <script src="projects-data.js"></script><script>
-(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');if(!overlay.classList.contains('open'))returnFocus=document.activeElement;document.getElementById('detailVehicleLinks').hidden=card.dataset.projectId!=='vehicle-fault';document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
-function close(restoreFocus=true){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(restoreFocus!==false)returnFocus?.focus?.()}
-document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('click',()=>close(false));cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button,#detailVehicleLinks:not([hidden]) a')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
+(() => {
+  const overlay=document.getElementById('projectOverlay');
+  const sheet=overlay.querySelector('.project-sheet');
+  const closeButton=document.getElementById('closeProject');
+  const vehicleLinks=document.getElementById('detailVehicleLinks');
+  const rosGraph=document.getElementById('detailRosGraph');
+  const cards=[...document.querySelectorAll('#projects article.project')];
+  let active=0;
+  let returnFocus;
+  function open(index, trigger) {
+    active=(index+cards.length)%cards.length;
+    const card=cards[active];
+    if(!overlay.classList.contains('open'))returnFocus=trigger;
+    vehicleLinks.hidden=card.dataset.projectId!=='vehicle-fault';
+    rosGraph.hidden=card.dataset.projectId!=='mobile-robot';
+    document.getElementById('detailTitle').textContent=card.querySelector('h3').textContent;
+    document.getElementById('detailDescription').textContent=card.querySelector('.project-content p').textContent;
+    document.getElementById('detailTags').innerHTML=card.querySelector('.project-top').innerHTML;
+    document.getElementById('detailStack').innerHTML=card.querySelector('.chips').innerHTML;
+    const media=document.getElementById('detailMedia');
+    const image=card.querySelector('.project-media img');
+    if(image){
+      const copy=image.cloneNode(true);
+      copy.loading='eager';
+      media.replaceChildren(copy);
+    }else{
+      const fallback=document.createElement('div');
+      fallback.className='visual-fallback';
+      fallback.textContent=card.querySelector('.no-photo')?.textContent||'Engineering project';
+      media.replaceChildren(fallback);
+    }
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden','false');
+    sheet.scrollTop=0;
+    setContentInert(true);
+    document.body.style.overflow='hidden';
+    closeButton.focus();
+  }
+  function close(restore=true){
+    setContentInert(false);
+    if(restore)returnFocus?.focus({preventScroll:true});
+    else document.activeElement?.blur();
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  cards.forEach((card,index)=>{
+    const trigger=card.querySelector('.project-detail-trigger');
+    trigger.setAttribute('aria-label','Explore '+card.querySelector('h3').textContent);
+    card.addEventListener('click',event=>{
+      if(!event.target.closest('a'))open(index,trigger);
+    });
+  });
+  vehicleLinks.querySelector('a[href^="#"]').addEventListener('click',()=>close(false));
+  closeButton.addEventListener('click',()=>close());
+  document.getElementById('nextProject').addEventListener('click',()=>{
+    const visible=cards.filter(card=>!card.hidden);
+    const next=visible[(visible.indexOf(cards[active])+1)%visible.length];
+    open(cards.indexOf(next));
+  });
+  overlay.addEventListener('click',event=>{if(event.target===overlay)close()});
+  overlay.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();close();return;}
+    if(event.key!=='Tab')return;
+    const controls=[...sheet.querySelectorAll('button,a[href]')].filter(el=>!el.closest('[hidden]')&&!el.disabled);
+    const edge=event.shiftKey?controls[0]:controls.at(-1);
+    if(document.activeElement===edge){
+      event.preventDefault();
+      (event.shiftKey?controls.at(-1):controls[0]).focus();
+    }
+  });
+})();
 </script><script>
 (()=>{
  const records=window.PORTFOLIO_PROJECTS||[];
@@ -744,9 +1113,17 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
  function update(){const title=document.getElementById('detailTitle').textContent;
  const card=cards.find(c=>c.querySelector('h3')?.textContent===title);
  const data=records.find(p=>p.id===card?.dataset.projectId);
- if(!data)return;
- document.querySelector('.sheet-head span').textContent='PROJECT FILE / '+data.status.toUpperCase();
- ids.forEach(k=>document.getElementById('detail'+k).textContent=data[k.toLowerCase()]||'Further documentation pending.');
+ document.querySelector('.sheet-head span').textContent=data?.status||'Project details';
+ for(const id of ids){
+   const body=document.getElementById('detail'+id);
+   const value=data?.[id.toLowerCase()]?.trim()||'';
+   body.textContent=value;
+   body.hidden=body.previousElementSibling.hidden=!value;
+ }
+ for(const id of ['Description','Stack']){
+   const body=document.getElementById('detail'+id);
+   body.hidden=body.previousElementSibling.hidden=!body.textContent.trim();
+ }
  }
  new MutationObserver(()=>{if(document.getElementById('projectOverlay').classList.contains('open'))update()}).observe(document.getElementById('detailTitle'),{childList:true,subtree:true});
  cards.forEach(c=>{const data=records.find(p=>p.id===c.dataset.projectId);if(data){const s=c.querySelector('.status-badge');if(s)s.textContent=data.status.toUpperCase()}});
@@ -754,4 +1131,110 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
  const marker=document.getElementById('sectionMarker');
  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){marker.textContent=e.target.dataset.sector||'ENGINEERING PORTFOLIO';marker.classList.remove('pulse');void marker.offsetWidth;marker.classList.add('pulse')}}),{rootMargin:'-40% 0px -50% 0px'});
  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
-})();</script></body></html>
+})();</script><script>
+(() => {
+  const palette = document.getElementById('commandPalette');
+  const search = document.getElementById('commandSearch');
+  const results = document.getElementById('commandResults');
+  let previousFocus;
+  const options = [...document.querySelectorAll('main > section[id]')].map(section => {
+    const li=document.createElement('li');
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=section.querySelector('h2')?.textContent.trim() || 'Home';
+    li.dataset.search=section.id.replaceAll('-',' ')+' '+button.textContent.toLowerCase();
+    button.addEventListener('click', () => {
+      palette.close();
+      const title=section.querySelector('h1,h2');
+      title.tabIndex=-1;
+      title.focus({preventScroll:true});
+      section.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth'});
+    });
+    li.append(button);
+    results.append(li);
+    return li;
+  });
+  function filter(){
+    const query=search.value.trim().toLowerCase();
+    options.forEach(item=>item.hidden=!item.dataset.search.includes(query));
+    document.getElementById('commandEmpty').hidden=options.some(item=>!item.hidden);
+  }
+  function openPalette(){
+    if(palette.open || document.querySelector('.project-overlay.open,.lightbox.open'))return;
+    previousFocus=document.activeElement;
+    search.value='';
+    filter();
+    palette.showModal();
+    search.focus();
+  }
+  document.getElementById('commandToggle').addEventListener('click',openPalette);
+  document.getElementById('commandClose').addEventListener('click',()=>palette.close());
+  palette.addEventListener('close',()=>{
+    if(document.activeElement===document.body)previousFocus?.focus();
+  });
+  search.addEventListener('input',filter);
+  document.addEventListener('keydown',event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+      event.preventDefault();
+      openPalette();
+    }
+  });
+  palette.addEventListener('keydown',event=>{
+    const items=options.filter(item=>!item.hidden).map(item=>item.firstElementChild);
+    const index=items.indexOf(document.activeElement);
+    if(event.key==='Enter'&&document.activeElement===search&&items.length){
+      event.preventDefault();items[0].click();
+    }else if(['ArrowDown','ArrowUp'].includes(event.key)&&items.length){
+      event.preventDefault();
+      const next=event.key==='ArrowDown'?(index+1)%items.length:index<1?items.length-1:index-1;
+      items[next].focus();
+    }
+  });
+  const explanations=[
+    'The LiDAR supplies LaserScan readings from the simulated indoor environment.',
+    'A custom Python node reads the LaserScan sectors and determines an obstacle-avoidance response.',
+    'The Python node publishes velocity commands for the robot.',
+    'The ros2_control differential-drive controller uses the commands to drive the simulated robot.'
+  ];
+  const steps=[...document.querySelectorAll('[data-graph-step]')];
+  steps.forEach((button,index)=>button.addEventListener('click',()=>{
+    steps.forEach(step=>step.setAttribute('aria-pressed',String(step===button)));
+    document.getElementById('graphExplanation').textContent=explanations[index];
+  }));
+  const output=document.getElementById('terminalOutput');
+  const transcript=output.textContent;
+  let timer;
+  document.getElementById('terminalReplay').addEventListener('click',()=>{
+    clearInterval(timer);
+    if(reducedMotion.matches){output.textContent=transcript;return;}
+    let length=0;
+    output.textContent='';
+    timer=setInterval(()=>{
+      if(reducedMotion.matches)length=transcript.length;
+      output.textContent=transcript.slice(0,length+=4);
+      if(length>=transcript.length)clearInterval(timer);
+    },22);
+  });
+  const stats=[...document.querySelectorAll('.count-up')];
+  if(!reducedMotion.matches&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      observer.disconnect();
+      const values=stats.map(stat=>stat.textContent);
+      let start;
+      function count(now){
+        start??=now;
+        const progress=reducedMotion.matches?1:Math.min(1,(now-start)/650);
+        const eased=1-(1-progress)**3;
+        stats.forEach((stat,i)=>{
+          const target=Number(values[i]);
+          stat.textContent=progress===1?values[i]:(target*eased).toFixed(2);
+        });
+        if(progress<1)requestAnimationFrame(count);
+      }
+      requestAnimationFrame(count);
+    },{threshold:.3});
+    observer.observe(document.querySelector('.hero-meta'));
+  }
+})();
+</script></body></html>
