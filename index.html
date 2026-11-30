@@ -346,6 +346,7 @@ main{position:relative;z-index:1}
   .stage-coordinate{right:16px}
   .stage-hint{bottom:17px;font-size:8px}
 }
+.award--credential img{object-fit:contain;background:#f7f9fc;border-radius:5px}.certificate-link{display:inline-block;margin-top:7px;color:var(--cyan);font-size:11px;text-decoration:underline;text-underline-offset:3px}.detail-links:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -362,7 +363,7 @@ main{position:relative;z-index:1}
 <div id="sectionMarker">ENGINEERING PORTFOLIO</div><div id="progress"></div>
 <header class="nav" id="topnav"><div class="wrap nav-inner">
 <a class="brand" href="#home">YS<i>.</i></a>
-<nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#skills">Capabilities</a><a href="#rover-lab">Rover Lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a></nav>
+<nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#recognition">Milestones</a><a href="#source-archive">Code</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="nav-cta" href="#contact">LET'S CONNECT ↗</a><button aria-label="Open menu" class="menu-btn" id="menuBtn">☰</button>
 </div></header>
 <main>
@@ -388,46 +389,8 @@ main{position:relative;z-index:1}
 </div>
 <div class="scroll-cue">SCROLL TO EXPLORE</div>
 </section>
-<section data-sector="SYS / 01" id="about"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">01 /</span> THE ENGINEER</div><h2>Curious by design.<br/>Hands-on by nature.</h2></div><p class="section-note">A practical engineering mindset: understand the system, build the parts, integrate the whole, and debug until it works.</p></div>
-<div class="about-grid reveal">
-<div class="portrait-frame"><img alt="Youssef Sameh Samir portrait" src="assets/youssef-portrait.jpg"/><span class="portrait-stamp">Y. SAMEH / ROBOTICS &amp; MECHATRONICS</span></div>
-<div class="about-copy">
-<p>I'm pursuing a <strong>B.Sc. in Mechatronics Engineering at the Egyptian Chinese University (ECU)</strong>. My foundation is in embedded C/C++, microcontrollers, sensors, motor control and power electronics, and I'm developing that foundation into robotics software and autonomous systems.</p>
-<p>I enjoy the full engineering loop — from understanding a problem and selecting components to writing firmware, integrating hardware and software, simulating behavior, and troubleshooting real system issues. My work includes ROS 2 robot simulation, a dual-arm chess system in development, automotive diagnostics, EV charging and embedded robotics.</p>
-<div class="facts">
-<div class="fact"><small>Education</small><b>B.Sc. Mechatronics · ECU</b></div><div class="fact"><small>Expected graduation</small><b>August 2028</b></div>
-<div class="fact"><small>Technical focus</small><b>Robotics · Embedded · ROS 2</b></div><div class="fact"><small>Languages</small><b>Arabic · English</b></div>
-</div>
-</div>
-</div>
-</div></section>
-<section data-sector="STACK / 02" id="skills"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">02 /</span> CAPABILITIES</div><h2>From firmware<br/>to full robot systems.</h2></div><p class="section-note">Tools and technical foundations grounded in hands-on coursework, training and project work.</p></div>
-<div class="skill-grid">
-<article class="skill reveal"><div class="symbol">⌘</div><h3>Robotics &amp; ROS 2</h3><p>ROS 2 Jazzy, Nodes, Topics, Launch, colcon, ros2_control, URDF/Xacro, TF, Gazebo Sim, RViz2, LiDAR LaserScan.</p></article>
-<article class="skill reveal"><div class="symbol">ϟ</div><h3>Embedded Systems</h3><p>Embedded C, AVR / ATmega32, ESP32, STM32 fundamentals, GPIO, ADC, PWM, Timers, Interrupts and peripheral drivers.</p></article>
-<article class="skill reveal"><div class="symbol">⌁</div><h3>Programming &amp; Linux</h3><p>C, C++, Python, Bash, OOP, Data Structures, Ubuntu 24.04, Linux CLI, Git and GitHub.</p></article>
-<article class="skill reveal"><div class="symbol">◎</div><h3>Electronics &amp; Control</h3><p>UART, I²C, SPI, CAN fundamentals, motor control, H-bridges, sensors, MPPT, CC/CV charging, Proteus and KiCad.</p></article>
-</div>
-</div></section>
-<section data-sector="ROVER / 03" id="rover-lab">
-<div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">03 /</span> ROBOTICS PLAYGROUND</div><h2>Explore the machine.</h2></div><p class="section-note">An interactive rover concept visual to reflect the systems I enjoy working on — chassis, drive, sensing and autonomy.</p></div>
-<div class="rover-lab reveal">
-<div class="rover-copy">
-<div class="eyebrow">MOBILE ROBOT / CONCEPT VIEWER</div>
-<h3>Built to move.<br/>Designed to sense.</h3>
-<p>Explore a stylized mobile rover platform. Rotate the model, switch to an exploded view, and inspect the main subsystems. This is a portfolio design visual, not a claim that this exact rover is a completed personal project.</p>
-<div class="rover-specs"><span><b>01</b>DIFFERENTIAL DRIVE</span><span><b>02</b>SENSOR MAST</span><span><b>03</b>MODULAR CHASSIS</span></div>
-<div class="rover-controls"><button aria-pressed="false" id="roverExplode" type="button">EXPLODED VIEW</button><button id="roverReset" type="button">RESET VIEW</button></div>
-</div>
-<div aria-label="Interactive 3D mobile rover model" class="rover-view" id="rover-view"><div class="rover-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
-</div>
-</div>
-</section>
 <section data-sector="FIELD / 03" id="projects"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">04 /</span> SELECTED WORK</div><h2>Engineering in action.</h2></div><p class="section-note">A selection of project work. Team contributions are described as contributions, and ongoing work is clearly marked.</p></div>
+<div class="section-head"><div><div class="eyebrow">SELECTED WORK</div><h2>Selected projects</h2></div><p class="section-note">Robotics, embedded systems and energy projects, with my role, tools and results.</p></div>
 <div class="filter-row"><button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="robotics">Robotics</button><button class="filter" data-filter="embedded">Embedded</button><button class="filter" data-filter="energy">Energy &amp; EV</button></div>
 <div class="projects"><article aria-label="Open project details" class="project reveal" data-category="robotics" data-project-id="chess-robot" role="button" tabindex="0"><div class="project-media"><div class="no-photo">DUAL ARM / MOVEIT / SYSTEM INTEGRATION</div><span class="media-tag">02 · IN DEVELOPMENT</span></div><div class="project-content"><div class="project-top"><span class="tag">ROBOTICS · SYSTEM INTEGRATION</span><span class="tag">ONGOING</span><span class="status-badge" data-status-for="chess-robot">IN PROGRESS</span></div><h3>Dual Robotic-Arm Chess System</h3><p>Contributing to a ROS 2 system designed around two robotic arms for chess-piece handling. Current work includes robot bringup and integration workflows, launch configurations, and connecting chess logic to robot move execution. The system remains in development.</p><div class="chips"><span>ROS 2</span><span>MoveIt</span><span>URDF / Xacro</span><span>RViz</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
 <article aria-label="Open project details" class="project reveal" data-category="robotics" data-project-id="mobile-robot" role="button" tabindex="0"><div class="project-media"><div class="no-photo">ROS 2 / GAZEBO SIMULATION</div><span class="media-tag">01 · ROBOTICS SOFTWARE</span></div><div class="project-content"><div class="project-top"><span class="tag">ROS 2 · SIMULATION</span><span class="tag">PROJECT</span><span class="status-badge" data-status-for="mobile-robot">VIEW CASE STUDY</span></div><h3>Autonomous Mobile Robot with Obstacle Avoidance</h3><p>Built and tested a differential-drive robot in ROS 2 Jazzy and Gazebo Sim. Configured ros2_control, diff_drive_controller and joint_state_broadcaster, then implemented a custom Python node that reads LiDAR LaserScan sectors and publishes velocity commands for obstacle avoidance. Created an apartment-style Gazebo environment for indoor testing.</p><div class="chips"><span>ROS 2 Jazzy</span><span>Gazebo Sim</span><span>RViz2</span><span>Python</span><span>ros2_control</span></div><button class="project-detail-trigger" type="button">EXPLORE PROJECT <span>↗</span></button></div></article>
@@ -445,7 +408,7 @@ main{position:relative;z-index:1}
 </div>
 </div></section>
 <section data-sector="OPS / 04" id="experience"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">05 /</span> EXPERIENCE &amp; DEVELOPMENT</div><h2>Learning by doing.</h2></div><p class="section-note">Training, industry exposure and team contributions — with current status stated accurately.</p></div>
+<div class="section-head"><div><div class="eyebrow">EXPERIENCE &amp; DEVELOPMENT</div><h2>Experience</h2></div><p class="section-note">Team projects, industry training and manufacturing experience.</p></div>
 <div class="timeline reveal">
 <div class="timeline-item"><div class="timeline-date">2026 — Present</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-roar.jpg" alt="" width="108" height="64" loading="lazy"/><div><h3>ASU ROAR — Operations Management Team</h3><div class="role">Operations Sub-team Member · Ain Shams University Rover Team</div></div></div><p>Recently joined the Operations Management sub-team. I am currently getting involved and learning the team's workflow; specific responsibilities and any leadership role are still to be confirmed.</p><span class="pill">Recently joined · Role developing</span></div></div>
 <div class="timeline-item"><div class="timeline-date">2025 — Present</div><div><div class="timeline-organization"><img class="timeline-logo" src="assets/experience-innovatronics.png" alt="" width="108" height="64" loading="lazy"/><div><h3>Innovatronics — Egyptian Chinese University</h3><div class="role">Team Member · Voltix Project</div></div></div><p>Contributed to the embedded / IoT side of Voltix, focusing on charging-slot control, ESP32 dashboard integration, and sensor / actuator integration. The project earned 1st Place in the Energy &amp; Sustainability track at Made in ECU.</p></div></div>
@@ -454,16 +417,55 @@ main{position:relative;z-index:1}
 </div>
 </div></section>
 <section data-sector="LOG / 05" id="recognition"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">06 /</span> RECOGNITION &amp; TRAINING</div><h2>Milestones that matter.</h2></div><p class="section-note">Verified highlights from the supplied CV and supporting photos.</p></div>
+<div class="section-head"><div><div class="eyebrow">RECOGNITION &amp; TRAINING</div><h2>Awards &amp; certificates</h2></div><p class="section-note">Competition results and completed training.</p></div>
 <div class="award-grid reveal">
 <article class="award"><img alt="Voltix project display" src="assets/voltix-battery-swap.jpg"/><div><h3>1st Place — Energy &amp; Sustainability</h3><p>Made in ECU · Entrepreneurship &amp; Innovation Day · Innovatronics / Voltix team project.</p></div></article>
 <article class="award"><img alt="Excellence in Applied Electromagnetics poster" src="assets/electromagnetics-award.jpg"/><div><h3>Excellence in Applied Electromagnetics</h3><p>Recognition for the wireless EV charging project using resonant inductive coupling.</p></div></article>
 <article class="award"><img alt="ERI Summer Training 2025 certificate" src="assets/eri-certificate.jpg"/><div><h3>Electronics Research Institute — Summer Training</h3><p>Classic Control Systems · 29 June–29 July 2025 · Four weeks.</p></div></article>
-<article class="award"><div style="height:125px;display:grid;place-items:center;background:linear-gradient(145deg,#152c40,#0a1420);color:var(--cyan);font:11px 'DM Mono',monospace">EDGES ACADEMY</div><div><h3>Technical Training</h3><p>Embedded Systems Diploma (2025), Linux Administration (2026), Python (2026), and ROS course (three months; in progress in the supplied CV).</p></div></article>
+<article class="award award--credential"><a href="assets/certificate-embedded-systems.jpg" target="_blank" rel="noopener" aria-label="Open Standard Embedded Systems Diploma certificate"><img src="assets/certificate-embedded-systems.jpg" alt="" width="145" height="125" loading="lazy"/></a><div><h3>Standard Embedded Systems Diploma</h3><p>Edges For Training · September 2025 · 14 weeks</p><a class="certificate-link" href="assets/certificate-embedded-systems.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></article><article class="award award--credential"><a href="assets/certificate-linux-administration.jpg" target="_blank" rel="noopener" aria-label="Open Linux Administration Course certificate"><img src="assets/certificate-linux-administration.jpg" alt="" width="145" height="125" loading="lazy"/></a><div><h3>Linux Administration Course</h3><p>Edges For Training · July 2026 · 6 weeks</p><a class="certificate-link" href="assets/certificate-linux-administration.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></article>
 </div>
 </div></section>
+<section data-sector="CODE / 09" id="source-archive"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SOURCE CODE</div><h2>Code &amp; coursework.</h2></div></div><div class="source-grid"><a class="source-tile reveal" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" rel="noopener noreferrer" target="_blank"><strong>Vehicle Fault Detection &amp; Logging</strong><small>Dual-ECU AVR firmware, Proteus simulation and demo.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/embedded-c-coursework" rel="noopener noreferrer" target="_blank"><strong>Embedded C Coursework</strong><small>Student records, AVR stopwatch, smart home and parking assist.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/linux-administration-capstone" rel="noopener noreferrer" target="_blank"><img src="assets/linux-capstone-build.png" alt="Terminal screenshot showing the Linux capstone building with GNU Make and running its sample program" loading="lazy" decoding="async"/><strong>Linux Administration Capstone</strong><small>GNU Make, CMake, C libraries and process programming.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a></div></div></section>
+<section data-sector="SYS / 01" id="about"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">THE ENGINEER</div><h2>About me</h2></div><p class="section-note">A practical engineering mindset: understand the system, build the parts, integrate the whole, and debug until it works.</p></div>
+<div class="about-grid reveal">
+<div class="portrait-frame"><img alt="Youssef Sameh Samir portrait" src="assets/youssef-portrait.jpg"/><span class="portrait-stamp">Y. SAMEH / ROBOTICS &amp; MECHATRONICS</span></div>
+<div class="about-copy">
+<p>I'm pursuing a <strong>B.Sc. in Mechatronics Engineering at the Egyptian Chinese University (ECU)</strong>. My foundation is in embedded C/C++, microcontrollers, sensors, motor control and power electronics, and I'm developing that foundation into robotics software and autonomous systems.</p>
+<p>I enjoy the full engineering loop — from understanding a problem and selecting components to writing firmware, integrating hardware and software, simulating behavior, and troubleshooting real system issues. My work includes ROS 2 robot simulation, a dual-arm chess system in development, automotive diagnostics, EV charging and embedded robotics.</p>
+<div class="facts">
+<div class="fact"><small>Education</small><b>B.Sc. Mechatronics · ECU</b></div><div class="fact"><small>Expected graduation</small><b>August 2028</b></div>
+<div class="fact"><small>Technical focus</small><b>Robotics · Embedded · ROS 2</b></div><div class="fact"><small>Languages</small><b>Arabic · English</b></div>
+</div>
+</div>
+</div>
+</div></section>
+<section data-sector="STACK / 02" id="skills"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">CAPABILITIES</div><h2>From firmware<br/>to full robot systems.</h2></div><p class="section-note">Tools and technical foundations grounded in hands-on coursework, training and project work.</p></div>
+<div class="skill-grid">
+<article class="skill reveal"><div class="symbol">⌘</div><h3>Robotics &amp; ROS 2</h3><p>ROS 2 Jazzy, Nodes, Topics, Launch, colcon, ros2_control, URDF/Xacro, TF, Gazebo Sim, RViz2, LiDAR LaserScan.</p></article>
+<article class="skill reveal"><div class="symbol">ϟ</div><h3>Embedded Systems</h3><p>Embedded C, AVR / ATmega32, ESP32, STM32 fundamentals, GPIO, ADC, PWM, Timers, Interrupts and peripheral drivers.</p></article>
+<article class="skill reveal"><div class="symbol">⌁</div><h3>Programming &amp; Linux</h3><p>C, C++, Python, Bash, OOP, Data Structures, Ubuntu 24.04, Linux CLI, Git and GitHub.</p></article>
+<article class="skill reveal"><div class="symbol">◎</div><h3>Electronics &amp; Control</h3><p>UART, I²C, SPI, CAN fundamentals, motor control, H-bridges, sensors, MPPT, CC/CV charging, Proteus and KiCad.</p></article>
+</div>
+</div></section>
+<section data-sector="ROVER / 03" id="rover-lab">
+<div class="wrap">
+<div class="section-head"><div><div class="eyebrow">ROBOTICS PLAYGROUND</div><h2>Explore the machine.</h2></div><p class="section-note">An interactive rover concept visual to reflect the systems I enjoy working on — chassis, drive, sensing and autonomy.</p></div>
+<div class="rover-lab reveal">
+<div class="rover-copy">
+<div class="eyebrow">MOBILE ROBOT / CONCEPT VIEWER</div>
+<h3>Built to move.<br/>Designed to sense.</h3>
+<p>Explore a stylized mobile rover platform. Rotate the model, switch to an exploded view, and inspect the main subsystems. This is a portfolio design visual, not a claim that this exact rover is a completed personal project.</p>
+<div class="rover-specs"><span><b>01</b>DIFFERENTIAL DRIVE</span><span><b>02</b>SENSOR MAST</span><span><b>03</b>MODULAR CHASSIS</span></div>
+<div class="rover-controls"><button aria-pressed="false" id="roverExplode" type="button">EXPLODED VIEW</button><button id="roverReset" type="button">RESET VIEW</button></div>
+</div>
+<div aria-label="Interactive 3D mobile rover model" class="rover-view" id="rover-view"><div class="rover-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
+</div>
+</div>
+</section>
 <section data-sector="ARCHIVE / 06" id="gallery"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow"><span class="section-index">07 /</span> FIELD NOTES</div><h2>People, prototypes, progress.</h2></div><p class="section-note">Actual supplied photos from project exhibitions, team work and training — not stock imagery.</p></div>
+<div class="section-head"><div><div class="eyebrow">FIELD NOTES</div><h2>Project gallery</h2></div><p class="section-note">Actual supplied photos from project exhibitions, team work and training — not stock imagery.</p></div>
 <div class="gallery reveal">
 <button data-full="assets/voltix-battery-swap.jpg"><img alt="Youssef beside Voltix smart solar battery swap station" src="assets/voltix-battery-swap.jpg"/><span class="caption">Voltix · Smart Solar Battery Swap Station</span></button>
 <button data-full="assets/medical-line-follower.jpg"><img alt="Medical delivery robot display" src="assets/medical-line-follower.jpg"/><span class="caption">Medical Delivery Robot</span></button>
@@ -472,7 +474,6 @@ main{position:relative;z-index:1}
 <button data-full="assets/eri-certificate.jpg"><img alt="ERI certificate" src="assets/eri-certificate.jpg"/><span class="caption">ERI Summer Training Certificate</span></button>
 </div>
 </div></section>
-<section data-sector="CODE / 09" id="source-archive"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SOURCE CODE</div><h2>Code &amp; coursework.</h2></div></div><div class="source-grid"><a class="source-tile reveal" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" rel="noopener noreferrer" target="_blank"><strong>Vehicle Fault Detection &amp; Logging</strong><small>Dual-ECU AVR firmware, Proteus simulation and demo.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/embedded-c-coursework" rel="noopener noreferrer" target="_blank"><strong>Embedded C Coursework</strong><small>Student records, AVR stopwatch, smart home and parking assist.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a><a class="source-tile reveal" href="https://github.com/yoyo-2311/linux-administration-capstone" rel="noopener noreferrer" target="_blank"><img src="assets/linux-capstone-build.png" alt="Terminal screenshot showing the Linux capstone building with GNU Make and running its sample program" loading="lazy" decoding="async"/><strong>Linux Administration Capstone</strong><small>GNU Make, CMake, C libraries and process programming.</small><span class="source-arrow">VIEW ON GITHUB ↗</span></a></div></div></section>
 <section data-sector="CONNECT / 07" id="contact"><div class="wrap">
 <div class="contact-box reveal"><div><div class="eyebrow">08 / OPEN TO OPPORTUNITIES</div><h2>Let's build something<br/>that moves.</h2><p>Interested in robotics software, ROS 2, embedded systems, autonomous machines and collaborative engineering projects. Let's connect.</p></div>
 <div class="contact-actions"><a class="btn btn-primary" href="mailto:yoyosameh11@gmail.com">EMAIL ME ↗</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/youssef-sameh2311/" rel="noreferrer" target="_blank">LINKEDIN ↗</a><a class="btn btn-ghost" href="https://github.com/yoyo-2311" rel="noreferrer" target="_blank">GITHUB ↗</a></div></div>
@@ -732,9 +733,9 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefe
 }
 </script>
 <script src="projects-data.js"></script><script>
-(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');returnFocus=document.activeElement;document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
-function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';returnFocus?.focus?.()}
-cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
+(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');if(!overlay.classList.contains('open'))returnFocus=document.activeElement;document.getElementById('detailVehicleLinks').hidden=card.dataset.projectId!=='vehicle-fault';document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
+function close(restoreFocus=true){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(restoreFocus!==false)returnFocus?.focus?.()}
+document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('click',()=>close(false));cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button,#detailVehicleLinks:not([hidden]) a')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
 </script><script>
 (()=>{
  const records=window.PORTFOLIO_PROJECTS||[];
