@@ -418,6 +418,30 @@ section{padding-block:var(--section-space)}
 }
 @media(prefers-reduced-motion:reduce){.timeline{--timeline-progress:1!important}}
 </style>
+<style>
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.count-up{font-weight:inherit;font-variant-numeric:tabular-nums}
+.reveal.in{transition-delay:var(--reveal-delay,0ms)}
+.ros-graph{padding:18px 0 0;margin-top:20px;border-top:1px solid var(--line)}
+.ros-graph h3,.portfolio-terminal h3{margin:0 0 10px;font-size:15px;color:var(--text)}
+.graph-steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.graph-steps button,#terminalReplay,#commandPalette button{
+  border:1px solid var(--line);border-radius:var(--small-radius);background:var(--surface2);
+  color:var(--text);min-height:40px;padding:6px 10px;cursor:pointer;font:inherit;
+}
+.graph-steps button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.portfolio-terminal{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:var(--small-radius);background:var(--surface)}
+.portfolio-terminal>div,#commandPalette header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.portfolio-terminal h3{margin:0}
+.portfolio-terminal pre{min-height:6em;margin:10px 0 0;white-space:pre-wrap;font:12px/1.6 "DM Mono",monospace;color:var(--cyan)}
+#commandPalette{width:min(480px,calc(100% - 30px));max-height:min(78vh,620px);padding:20px;border:1px solid var(--line);border-radius:var(--panel-radius);background:var(--surface);color:var(--text)}
+#commandPalette::backdrop{background:#040912b8}
+#commandPalette h2{margin:0 0 10px;font-size:22px}
+#commandPalette input{width:100%;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:var(--small-radius);background:var(--bg);color:var(--text);font:inherit}
+#commandResults{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#commandResults button{width:100%;text-align:left}
+#commandResults [hidden]{display:none}
+</style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
@@ -448,8 +472,8 @@ section{padding-block:var(--section-space)}
 <p class="hero-copy">I build and test robotic systems with <strong>ROS 2, simulation and embedded firmware</strong>.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↘</span></a><a class="btn btn-ghost" href="mailto:yoyosameh11@gmail.com">GET IN TOUCH ↗</a></div>
 <div class="hero-meta">
-<div class="metric"><strong>3.77<span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
-<div class="metric"><strong>2028</strong><span>Expected Graduation</span></div>
+<div class="metric"><strong><b class="count-up" aria-hidden="true">3.77</b><span class="visually-hidden">3.77</span><span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
+<div class="metric"><strong><b class="count-up" aria-hidden="true">2028</b><span class="visually-hidden">2028</span></strong><span>Expected Graduation</span></div>
 <div class="metric"><strong>ROS 2</strong><span>Jazzy · Gazebo · RViz</span></div>
 </div>
 </div>
@@ -548,8 +572,30 @@ section{padding-block:var(--section-space)}
 <div class="contact-actions"><a class="btn btn-primary" href="mailto:yoyosameh11@gmail.com">EMAIL ME ↗</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/youssef-sameh2311/" rel="noreferrer" target="_blank">LINKEDIN ↗</a><a class="btn btn-ghost" href="https://github.com/yoyo-2311" rel="noreferrer" target="_blank">GITHUB ↗</a></div></div>
 </div></section>
 </main>
+<dialog id="commandPalette" aria-labelledby="commandTitle">
+  <header><h2 id="commandTitle">Go to section</h2><button id="commandClose" type="button" aria-label="Close command palette">✕</button></header>
+  <label for="commandSearch">Search sections</label>
+  <input type="search" id="commandSearch" autocomplete="off" autofocus>
+  <ul id="commandResults"></ul>
+  <p id="commandEmpty" role="status" hidden>No matching sections.</p>
+</dialog>
 <footer class="wrap footer"><span>© 2026 YOUSSEF SAMEH SAMIR</span><span>ROBOTICS SOFTWARE · EMBEDDED SYSTEMS · MECHATRONICS</span><a href="#home">BACK TO TOP ↑</a></footer>
-<div aria-hidden="true" class="project-overlay" id="projectOverlay"><div aria-labelledby="detailTitle" aria-modal="true" class="project-sheet" role="dialog" tabindex="-1"><div class="sheet-head"><span>PROJECT FILE / ENGINEERING CASE STUDY</span><button aria-label="Close project details" id="closeProject" type="button">CLOSE ✕</button></div><div class="sheet-body"><div id="detailMedia"></div><div class="sheet-text"><div class="chips" id="detailTags"></div><h2 id="detailTitle"></h2><div class="sheet-kicker">OVERVIEW</div><p id="detailDescription"></p><div class="sheet-kicker">TECHNOLOGY STACK</div><div class="chips" id="detailStack"></div><div class="sheet-kicker">MY CONTRIBUTION</div><p class="detail-point" id="detailRole"></p><div class="sheet-kicker">ENGINEERING CHALLENGE</div><p class="detail-point" id="detailChallenge"></p><div class="sheet-kicker">APPROACH</div><p class="detail-point" id="detailApproach"></p><div class="sheet-kicker">RESULT / CURRENT STATE</div><p class="detail-point" id="detailOutcome"></p><div class="sheet-kicker">NEXT MILESTONE</div><p class="detail-point" id="detailNext"></p><div class="detail-links" id="detailVehicleLinks" hidden><a class="btn btn-primary" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" target="_blank" rel="noopener">View source</a><a class="btn btn-ghost" href="#vehicle-diagnostics-demo">Watch demo</a></div><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
+<div aria-hidden="true" class="project-overlay" id="projectOverlay"><div aria-labelledby="detailTitle" aria-modal="true" class="project-sheet" role="dialog" tabindex="-1"><div class="sheet-head"><span>PROJECT FILE / ENGINEERING CASE STUDY</span><button aria-label="Close project details" id="closeProject" type="button">CLOSE ✕</button></div><div class="sheet-body"><div id="detailMedia"></div><div class="sheet-text"><div class="chips" id="detailTags"></div><h2 id="detailTitle"></h2><div class="sheet-kicker">OVERVIEW</div><p id="detailDescription"></p><div class="sheet-kicker">TECHNOLOGY STACK</div><div class="chips" id="detailStack"></div><div class="sheet-kicker">MY CONTRIBUTION</div><p class="detail-point" id="detailRole"></p><div class="sheet-kicker">ENGINEERING CHALLENGE</div><p class="detail-point" id="detailChallenge"></p><div class="sheet-kicker">APPROACH</div><p class="detail-point" id="detailApproach"></p><div class="sheet-kicker">RESULT / CURRENT STATE</div><p class="detail-point" id="detailOutcome"></p><div class="sheet-kicker">NEXT MILESTONE</div><p class="detail-point" id="detailNext"></p><section id="detailRosGraph" class="ros-graph" aria-label="Obstacle avoidance data flow" hidden>
+  <h3>ROS 2 data flow</h3>
+  <div class="graph-steps" role="group" aria-label="Select a component">
+    <button type="button" data-graph-step="0" aria-pressed="true">LiDAR LaserScan</button>
+    <button type="button" data-graph-step="1" aria-pressed="false">Python node</button>
+    <button type="button" data-graph-step="2" aria-pressed="false">Velocity commands</button>
+    <button type="button" data-graph-step="3" aria-pressed="false">diff_drive_controller</button>
+  </div>
+  <p id="graphExplanation" aria-live="polite">The LiDAR supplies LaserScan readings from the simulated indoor environment.</p><div class="portfolio-terminal">
+  <div><h3>Project terminal</h3><button type="button" id="terminalReplay">Replay</button></div>
+  <pre aria-hidden="true" id="terminalOutput">$ ros2
+ROS 2 Jazzy · Gazebo Sim · RViz2
+LiDAR LaserScan → Python node → velocity commands</pre>
+  <p class="visually-hidden">ROS 2 Jazzy, Gazebo Sim and RViz2. The Python node reads LiDAR LaserScan data and publishes velocity commands.</p>
+</div>
+</section><div class="detail-links" id="detailVehicleLinks" hidden><a class="btn btn-primary" href="https://github.com/yoyo-2311/vehicle-fault-diagnostics" target="_blank" rel="noopener">View source</a><a class="btn btn-ghost" href="#vehicle-diagnostics-demo">Watch demo</a></div><div class="sheet-footer">Engineering documentation · Selected work · Youssef Sameh</div></div></div><div class="sheet-bottom"><span>SCROLL TO EXPLORE</span><button id="nextProject" type="button">NEXT PROJECT →</button></div></div></div>
 <div class="lightbox" id="lightbox"><button id="closeLightbox">CLOSE ✕</button><img alt="Expanded project photograph" id="lightboxImg"/></div>
 <script type="module">
 import * as THREE from 'three';
@@ -730,6 +776,8 @@ if('IntersectionObserver' in window && !reducedMotion.matches){
     });
   },{rootMargin:'0px 0px -6% 0px'});
   revealTargets.forEach(target=>{
+    const siblings=Array.from(target.parentElement.children).filter(node=>node.matches('.reveal,.section-head'));
+    target.style.setProperty('--reveal-delay',Math.min(siblings.indexOf(target),4)*55+'ms');
     target.classList.add('reveal','motion-pending');
     revealObserver.observe(target);
   });
@@ -836,9 +884,9 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefe
 }
 </script>
 <script src="projects-data.js"></script><script>
-(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');if(!overlay.classList.contains('open'))returnFocus=document.activeElement;document.getElementById('detailVehicleLinks').hidden=card.dataset.projectId!=='vehicle-fault';document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
+(()=>{const overlay=document.getElementById('projectOverlay'),sheet=overlay.querySelector('.project-sheet'),cards=[...document.querySelectorAll('#projects article.project')];let active=0,returnFocus=null;function open(i){active=(i+cards.length)%cards.length;const card=cards[active],title=card.querySelector('h3'),desc=card.querySelector('.project-content p'),img=card.querySelector('.project-media img'),fallback=card.querySelector('.no-photo'),tags=card.querySelector('.project-top'),stack=card.querySelector('.chips');if(!overlay.classList.contains('open'))returnFocus=document.activeElement;document.getElementById('detailVehicleLinks').hidden=card.dataset.projectId!=='vehicle-fault';document.getElementById('detailRosGraph').hidden=card.dataset.projectId!=='mobile-robot';document.getElementById('detailTitle').textContent=title?.textContent||'Project';document.getElementById('detailDescription').textContent=desc?.textContent||'';document.getElementById('detailTags').innerHTML=tags?.innerHTML||'';document.getElementById('detailStack').innerHTML=stack?.innerHTML||'';const media=document.getElementById('detailMedia');media.replaceChildren();if(img){const clone=img.cloneNode(true);media.append(clone)}else{const f=document.createElement('div');f.className='visual-fallback';f.textContent=fallback?.textContent||'ROBOTICS / ENGINEERING';media.append(f)}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';sheet.focus()}
 function close(restoreFocus=true){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(restoreFocus!==false)returnFocus?.focus?.()}
-document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('click',()=>close(false));cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button,#detailVehicleLinks:not([hidden]) a')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
+document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('click',()=>close(false));cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();open(i)}})});document.getElementById('closeProject').addEventListener('click',close);document.getElementById('nextProject').addEventListener('click',()=>open(active+1));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const focusable=[...sheet.querySelectorAll('button,a[href]')].filter(el=>!el.closest('[hidden]')&&!el.disabled);if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus()}}});})();
 </script><script>
 (()=>{
  const records=window.PORTFOLIO_PROJECTS||[];
@@ -847,9 +895,17 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
  function update(){const title=document.getElementById('detailTitle').textContent;
  const card=cards.find(c=>c.querySelector('h3')?.textContent===title);
  const data=records.find(p=>p.id===card?.dataset.projectId);
- if(!data)return;
- document.querySelector('.sheet-head span').textContent='PROJECT FILE / '+data.status.toUpperCase();
- ids.forEach(k=>document.getElementById('detail'+k).textContent=data[k.toLowerCase()]||'Further documentation pending.');
+ document.querySelector('.sheet-head span').textContent=data?.status||'Project details';
+ for(const id of ids){
+   const body=document.getElementById('detail'+id);
+   const value=data?.[id.toLowerCase()]?.trim()||'';
+   body.textContent=value;
+   body.hidden=body.previousElementSibling.hidden=!value;
+ }
+ for(const id of ['Description','Stack']){
+   const body=document.getElementById('detail'+id);
+   body.hidden=body.previousElementSibling.hidden=!body.textContent.trim();
+ }
  }
  new MutationObserver(()=>{if(document.getElementById('projectOverlay').classList.contains('open'))update()}).observe(document.getElementById('detailTitle'),{childList:true,subtree:true});
  cards.forEach(c=>{const data=records.find(p=>p.id===c.dataset.projectId);if(data){const s=c.querySelector('.status-badge');if(s)s.textContent=data.status.toUpperCase()}});
@@ -857,4 +913,110 @@ document.querySelector('#detailVehicleLinks a[href^="#"]').addEventListener('cli
  const marker=document.getElementById('sectionMarker');
  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){marker.textContent=e.target.dataset.sector||'ENGINEERING PORTFOLIO';marker.classList.remove('pulse');void marker.offsetWidth;marker.classList.add('pulse')}}),{rootMargin:'-40% 0px -50% 0px'});
  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
-})();</script></body></html>
+})();</script><script>
+(() => {
+  const palette = document.getElementById('commandPalette');
+  const search = document.getElementById('commandSearch');
+  const results = document.getElementById('commandResults');
+  let previousFocus;
+  const options = [...document.querySelectorAll('main > section[id]')].map(section => {
+    const li=document.createElement('li');
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=section.querySelector('h2')?.textContent.trim() || 'Home';
+    button.addEventListener('click', () => {
+      palette.close();
+      const title=section.querySelector('h1,h2');
+      title.tabIndex=-1;
+      title.focus({preventScroll:true});
+      section.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth'});
+    });
+    li.append(button);
+    results.append(li);
+    return li;
+  });
+  function filter(){
+    const query=search.value.trim().toLowerCase();
+    options.forEach(item=>item.hidden=!item.textContent.toLowerCase().includes(query));
+    document.getElementById('commandEmpty').hidden=options.some(item=>!item.hidden);
+  }
+  function openPalette(){
+    if(palette.open || document.querySelector('.project-overlay.open,.lightbox.open'))return;
+    previousFocus=document.activeElement;
+    search.value='';
+    filter();
+    palette.showModal();
+    search.focus();
+  }
+  document.getElementById('commandToggle').addEventListener('click',openPalette);
+  document.getElementById('commandClose').addEventListener('click',()=>palette.close());
+  palette.addEventListener('close',()=>{
+    if(document.activeElement===document.body)previousFocus?.focus();
+  });
+  search.addEventListener('input',filter);
+  document.addEventListener('keydown',event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+      event.preventDefault();
+      openPalette();
+    }
+  });
+  palette.addEventListener('keydown',event=>{
+    const items=options.filter(item=>!item.hidden).map(item=>item.firstElementChild);
+    const index=items.indexOf(document.activeElement);
+    if(event.key==='Enter'&&document.activeElement===search&&items.length){
+      event.preventDefault();items[0].click();
+    }else if(['ArrowDown','ArrowUp'].includes(event.key)&&items.length){
+      event.preventDefault();
+      const next=event.key==='ArrowDown'?(index+1)%items.length:index<1?items.length-1:index-1;
+      items[next].focus();
+    }
+  });
+  const explanations=[
+    'The LiDAR supplies LaserScan readings from the simulated indoor environment.',
+    'A custom Python node reads the LaserScan sectors and determines an obstacle-avoidance response.',
+    'The Python node publishes velocity commands for the robot.',
+    'The ros2_control differential-drive controller uses the commands to drive the simulated robot.'
+  ];
+  const steps=[...document.querySelectorAll('[data-graph-step]')];
+  steps.forEach((button,index)=>button.addEventListener('click',()=>{
+    steps.forEach(step=>step.setAttribute('aria-pressed',String(step===button)));
+    document.getElementById('graphExplanation').textContent=explanations[index];
+  }));
+  const output=document.getElementById('terminalOutput');
+  const transcript=output.textContent;
+  let timer;
+  document.getElementById('terminalReplay').addEventListener('click',()=>{
+    clearInterval(timer);
+    if(reducedMotion.matches){output.textContent=transcript;return;}
+    let length=0;
+    output.textContent='';
+    timer=setInterval(()=>{
+      if(reducedMotion.matches)length=transcript.length;
+      output.textContent=transcript.slice(0,length+=4);
+      if(length>=transcript.length)clearInterval(timer);
+    },22);
+  });
+  const stats=[...document.querySelectorAll('.count-up')];
+  if(!reducedMotion.matches&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      observer.disconnect();
+      const values=stats.map(stat=>stat.textContent);
+      let start;
+      function count(now){
+        start??=now;
+        const progress=reducedMotion.matches?1:Math.min(1,(now-start)/650);
+        const eased=1-(1-progress)**3;
+        stats.forEach((stat,i)=>{
+          const target=Number(values[i]);
+          const from=i===0?0:target-8;
+          stat.textContent=progress===1?values[i]:(from+(target-from)*eased).toFixed(i===0?2:0);
+        });
+        if(progress<1)requestAnimationFrame(count);
+      }
+      requestAnimationFrame(count);
+    },{threshold:.3});
+    observer.observe(document.querySelector('.hero-meta'));
+  }
+})();
+</script></body></html>
