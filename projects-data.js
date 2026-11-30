@@ -22,8 +22,8 @@ window.PORTFOLIO_PROJECTS = [
     "id": "voltix",
     "status": "Team Project · Recognized",
     "role": "Charging-slot control, controller integration, current measurement and charge-state monitoring",
-    "challenge": "Coordinate charging slots and determine whether connected batteries have reached the required charge state.",
-    "approach": "Work on the slot-control subsystem, controller logic and current monitoring used to assess charging status.",
+    "challenge": "Keep the battery swap station operating with solar PV and grid backup while monitoring the charge state of each battery.",
+    "approach": "The team designed a hybrid solar–grid power path with automatic switchover. I worked on charging-slot control, controller integration and current monitoring to assess battery charge status.",
     "outcome": "The Voltix team received 1st Place in the Energy & Sustainability track at Made in ECU.",
     "next": "Add circuit diagrams, controller logic and measurement data when approved for sharing."
   },
@@ -53,15 +53,6 @@ window.PORTFOLIO_PROJECTS = [
     "approach": "Collaborate on circuit design, component selection, prototype assembly and iterative tests; prepare technical and exhibition documentation.",
     "outcome": "Project received recognition for applied electromagnetics.",
     "next": "Publish measured transfer performance and circuit schematics if available."
-  },
-  {
-    "id": "hybrid-charging",
-    "status": "Project",
-    "role": "Hardware and embedded charging-system development",
-    "challenge": "Combine solar and grid input for an EV charging concept.",
-    "approach": "Design solar/grid power path and monitoring/protection logic.",
-    "outcome": "Hybrid charging station concept developed.",
-    "next": "Add verified electrical measurements and diagrams."
   },
   {
     "id": "energy-monitor",
