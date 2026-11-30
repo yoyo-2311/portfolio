@@ -136,12 +136,108 @@ section:after{content:attr(data-sector);position:absolute;right:2.5%;top:28px;co
 @media(prefers-reduced-motion:reduce){
   .motion-pending{opacity:1;transform:none;filter:none}
 }
+
+/* The field illustration sits behind the page and never intercepts input. */
+main{position:relative;z-index:1}
+.field-scene{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 80% 20%,#13394b 0,transparent 44%),
+    radial-gradient(ellipse at 12% 80%,#101f3c 0,transparent 52%),
+    #080e18;
+}
+.field-scene::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(#6bb5c113 1px,transparent 1px),linear-gradient(90deg,#6bb5c113 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 77% 38%,#000 20%,transparent 83%);
+}
+.field-track{
+  position:absolute;inset:12% 7% 8%;border:1px dashed #71e9df32;border-radius:50%;
+  box-shadow:0 0 0 16px #65efdb08,0 0 0 38px #65efdb05;
+  transform:rotate(-13deg);
+}
+.field-rover{
+  --field-accent:#79f3df;
+  position:absolute;top:0;left:0;width:80px;height:49px;opacity:.78;
+  translate:-50% -50%;color:var(--field-accent);
+  filter:drop-shadow(0 0 15px color-mix(in srgb,currentColor 35%,transparent));
+}
+.field-rover--scout{--field-accent:#ffcc80;scale:.72}
+.field-rover-chassis{
+  position:absolute;inset:7px 2px;border:1px solid currentColor;border-radius:9px 18px 18px 9px;
+  background:linear-gradient(135deg,#243d49,#101f30 60%,#1e3541);
+  box-shadow:inset 0 0 0 4px #061219,0 4px 18px #0008;
+}
+.field-rover-chassis::before{
+  content:"";position:absolute;top:4px;right:16px;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;
+  background:radial-gradient(circle,currentColor 0 13%,#173746 17% 43%,#091823 45%);
+  box-shadow:0 0 9px currentColor;
+}
+.field-rover-chassis::after{
+  content:"";position:absolute;top:11px;left:8px;width:14px;height:10px;
+  background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px);
+  opacity:.52;
+}
+.field-wheels{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,#485b67 0 2px,#0b151e 2px 5px) 9px 0/16px 9px no-repeat,
+    repeating-linear-gradient(90deg,#485b67 0 2px,#0b151e 2px 5px) 51px 0/16px 9px no-repeat,
+    repeating-linear-gradient(90deg,#485b67 0 2px,#0b151e 2px 5px) 9px 100%/16px 9px no-repeat,
+    repeating-linear-gradient(90deg,#485b67 0 2px,#0b151e 2px 5px) 51px 100%/16px 9px no-repeat;
+}
+.field-beam{
+  position:absolute;top:12px;left:68px;width:68px;height:26px;
+  background:linear-gradient(90deg,currentColor,transparent);
+  clip-path:polygon(0 35%,100% 0,100% 100%,0 65%);
+  opacity:.36;
+}
+.field-trail{
+  position:absolute;top:19px;right:69px;width:64px;height:11px;
+  border-block:1px solid currentColor;opacity:.12;transition:opacity .25s,width .25s;
+}
+.field-scene.is-driving .field-trail{opacity:.43;width:112px}
+.hero{isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#080e18f5 0%,#080e18d4 35%,#080e1826 75%,transparent);
+}
+.hero-identity{display:flex;align-items:center;gap:clamp(15px,2.1vw,28px)}
+.hero-portrait{
+  display:block;flex:none;width:clamp(88px,9vw,140px);aspect-ratio:1;object-fit:cover;object-position:center 24%;
+  border-radius:20px;border:1px solid #79f3dfb0;padding:4px;background:#0d2533;
+  box-shadow:0 0 0 8px #79f3df0d,0 18px 40px #0008;
+}
+.hero-identity h1{
+  margin:0;color:#f1f8ff;font-size:clamp(36px,4.8vw,76px);letter-spacing:-.075em;line-height:.95;
+}
+.hero-tagline{margin:15px 0 0;color:#79f3df;font-weight:750;font-size:clamp(15px,1.45vw,23px);line-height:1.2}
+.hero-copy-wrap .eyebrow{margin:26px 0 9px}
+.hero-copy-wrap .hero-copy{max-width:530px}
+@media(max-width:900px){
+  .hero::before{background:linear-gradient(180deg,#080e18eb 0%,#080e18c4 40%,transparent 78%)}
+  .hero-copy-wrap{margin-inline:auto;width:100%}
+  .field-rover{scale:.75}
+  .field-rover--scout{scale:.55}
+}
+@media(max-width:520px){
+  .hero-identity h1{font-size:clamp(32px,9.2vw,48px)}
+  .hero-portrait{width:80px;border-radius:15px}
+  .hero-tagline{margin-top:10px}
+  .field-rover{opacity:.58}
+}
+@media(prefers-reduced-motion:reduce){.field-scene .field-rover{display:none}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
 </head>
 <body>
+<div class="field-scene" aria-hidden="true">
+  <div class="field-track"></div>
+  <div class="field-rover"><div class="field-trail"></div><div class="field-wheels"></div><div class="field-rover-chassis"></div><div class="field-beam"></div></div>
+  <div class="field-rover field-rover--scout"><div class="field-trail"></div><div class="field-wheels"></div><div class="field-rover-chassis"></div><div class="field-beam"></div></div>
+</div>
 <div id="sectionMarker">ENGINEERING PORTFOLIO</div><div id="progress"></div>
 <header class="nav" id="topnav"><div class="wrap nav-inner">
 <a class="brand" href="#home">YS<i>.</i></a>
@@ -152,9 +248,12 @@ section:after{content:attr(data-sector);position:absolute;right:2.5%;top:28px;co
 <section class="hero" id="home" style="border:0">
 <div class="wrap" style="display:contents">
 <div class="hero-copy-wrap">
+<div class="hero-identity">
+<img class="hero-portrait" src="assets/youssef-portrait.jpg" alt="Portrait of Youssef Sameh Samir" width="140" height="140" fetchpriority="high"/>
+<div><h1>Youssef Sameh<br/>Samir</h1><p class="hero-tagline">Robotics &amp; Embedded Systems</p></div>
+</div>
 <div class="eyebrow">Mechatronics Engineering · Cairo, Egypt</div>
-<h1>Building<br/><span class="stroke">intelligent</span><br/><span class="cyan">machines.</span></h1>
-<p class="hero-copy">I'm <strong>Youssef Sameh Samir</strong>, a third-year Mechatronics Engineering student at the Egyptian Chinese University. I work across <strong>robotics, ROS 2, embedded systems and intelligent machines</strong> — connecting low-level control with robot-level behavior.</p>
+<p class="hero-copy">I’m a Mechatronics Engineering student at the Egyptian Chinese University. I build and test robot systems with <strong>ROS 2, simulation and embedded firmware</strong>.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↘</span></a><a class="btn btn-ghost" href="mailto:yoyosameh11@gmail.com">GET IN TOUCH ↗</a></div>
 <div class="hero-meta">
 <div class="metric"><strong>3.77<span style="font-size:12px;color:#8197ad">/4.00</span></strong><span>Current GPA</span></div>
@@ -324,6 +423,42 @@ const nav=document.getElementById('topnav'),navlinks=document.getElementById('na
 menu.addEventListener('click',()=>navlinks.classList.toggle('open'));
 navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const field=document.querySelector('.field-scene');
+const fieldRovers=[...field.querySelectorAll('.field-rover')];
+let fieldFrame=0;
+let lastFieldTime=0;
+let lastFieldScroll=scrollY;
+let patrolPhase=0;
+let drivingSpeed=0;
+function paintField(now){
+  const dt=Math.min((now-(lastFieldTime||now))/1000,.05);
+  lastFieldTime=now;
+  const distance=scrollY-lastFieldScroll;
+  lastFieldScroll=scrollY;
+  drivingSpeed=Math.max(Math.min(Math.abs(distance)*.044,2.6),drivingSpeed*Math.exp(-dt*4));
+  patrolPhase+=dt*(.23+drivingSpeed)+distance*.0026;
+  field.classList.toggle('is-driving',drivingSpeed>.22);
+  fieldRovers.forEach((rover,index)=>{
+    const direction=index===0?1:-1;
+    const angle=patrolPhase*direction+index*Math.PI+.4;
+    const radiusX=innerWidth*(index===0?.39:.32);
+    const radiusY=innerHeight*(index===0?.31:.37);
+    const x=innerWidth*.52+Math.cos(angle)*radiusX;
+    const y=innerHeight*.54+Math.sin(angle)*radiusY;
+    const heading=Math.atan2(Math.cos(angle)*radiusY*direction,-Math.sin(angle)*radiusX*direction);
+    rover.style.transform=`translate3d(${x}px,${y}px,0) rotate(${heading}rad)`;
+  });
+  fieldFrame=requestAnimationFrame(paintField);
+}
+function syncFieldMotion(){
+  cancelAnimationFrame(fieldFrame);
+  lastFieldTime=0;
+  lastFieldScroll=scrollY;
+  if(!reducedMotion.matches && !document.hidden)fieldFrame=requestAnimationFrame(paintField);
+}
+reducedMotion.addEventListener('change',syncFieldMotion);
+document.addEventListener('visibilitychange',syncFieldMotion);
+syncFieldMotion();
 const revealTargets=document.querySelectorAll('.reveal,.section-head');
 if('IntersectionObserver' in window && !reducedMotion.matches){
   const revealObserver=new IntersectionObserver(entries=>{
