@@ -17,6 +17,16 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+  const systemTheme = matchMedia('(prefers-color-scheme: light)');
+  let themePreference;
+  try { themePreference = localStorage.getItem('portfolio-theme'); } catch {}
+  const applyTheme = () => {
+    document.documentElement.dataset.theme = ['light','dark'].includes(themePreference)
+      ? themePreference : systemTheme.matches ? 'light' : 'dark';
+  };
+  applyTheme();
+</script>
 <style>
 :root{--bg:#070b12;--surface:#0d1521;--surface2:#111d2b;--text:#eff6ff;--muted:#98a9bd;--cyan:#61e7e4;--blue:#7c9fff;--line:rgba(180,211,238,.14);--max:1220px;--ease:cubic-bezier(.22,.75,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;line-height:1.65}
@@ -348,6 +358,66 @@ main{position:relative;z-index:1}
 }
 .award--credential img{object-fit:contain;background:#f7f9fc;border-radius:5px}.certificate-link{display:inline-block;margin-top:7px;color:var(--cyan);font-size:11px;text-decoration:underline;text-underline-offset:3px}.detail-links:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 </style>
+<style>
+:root{
+  color-scheme:dark;
+  --text:#eef6ff;--muted:#b1c3d5;--subtle:#9eb5c9;--line:#314457;
+  --surface:#101d2d;--surface2:#142438;--focus:#8dfff1;
+  --panel-radius:16px;--small-radius:8px;--section-space:clamp(58px,8vw,110px);
+  --body-size:clamp(14px,1.12vw,16px);--small-size:13px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#e9f1f5;--surface:#f8fcff;--surface2:#e6f1f6;--text:#142b3d;
+  --muted:#415b6e;--subtle:#4c6476;--line:#94acbb;--cyan:#005e59;--focus:#006763;
+}
+section{padding-block:var(--section-space)}
+.section-head{margin-bottom:clamp(21px,4vw,38px)}
+.section-head h2{font-size:clamp(32px,4.35vw,56px);letter-spacing:-.055em}
+.section-note,.hero-copy,.project-content p,.timeline-item p,.sheet-text p{font-size:var(--body-size);line-height:1.65;color:var(--muted)}
+.skill,.project,.video-card,.award,.source-tile,.contact-box{border-radius:var(--panel-radius)}
+.project-content p,.skill p,.award p,.source-tile small,.video-card p{font-size:var(--small-size);color:var(--muted)}
+.project-top .tag,.chips span,.status-badge,.pill{border-radius:var(--small-radius);color:var(--text);border-color:var(--line)}
+.project-top .status-badge{color:var(--cyan)}
+.navlinks a,.stage-hint,.stage-coordinate,.rover-hint,.scroll-cue,.sheet-kicker,.sheet-footer,.sheet-bottom{color:var(--subtle)}
+.hero-meta .metric span{color:var(--subtle)}
+.hero-actions .btn-ghost{opacity:.92}
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.nav-tools button{min-width:40px;min-height:40px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+.timeline{position:relative;border-top:0;--timeline-progress:0;--timeline-inset:16px}
+.timeline::before,.timeline::after{content:"";position:absolute;left:var(--timeline-inset);inset-block:0;width:2px;pointer-events:none;transform-origin:top}
+.timeline::before{background:var(--line)}
+.timeline::after{background:var(--cyan);transform:scaleY(var(--timeline-progress))}
+.timeline-item{position:relative;margin-left:39px;padding:22px 0;grid-template-columns:minmax(120px,175px) 1fr}
+.timeline-item::before{content:"";position:absolute;left:calc(var(--timeline-inset) - 43px);top:23px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--cyan);z-index:1}
+.timeline-logo{height:64px}
+.project-sheet{border-radius:var(--panel-radius)}
+.sheet-text .sheet-kicker{font-size:11px;letter-spacing:.09em}
+.sheet-text [hidden]{display:none!important}
+.sheet-head,.sheet-bottom{background:var(--surface)}
+.video-panel video{aspect-ratio:16/9;width:100%;height:auto}
+:root[data-theme="light"] .field-scene{background:radial-gradient(ellipse at 78% 18%,#d2ecef,transparent 55%),#e9f1f5}
+:root[data-theme="light"] .field-scene::before{background-image:linear-gradient(#487c9518 1px,transparent 1px),linear-gradient(90deg,#487c9518 1px,transparent 1px)}
+:root[data-theme="light"] .hero::before{background:linear-gradient(105deg,#edf7f9 5%,#edf7f9b0 42%,transparent 80%)}
+:root[data-theme="light"] .hero h1,:root[data-theme="light"] .hero-tagline{color:var(--text)}
+:root[data-theme="light"] .hero h1 span{color:var(--cyan)}
+:root[data-theme="light"] .nav,:root[data-theme="light"] .navlinks{background:#edf7f9f5}
+:root[data-theme="light"] :is(.skill,.project,.award,.source-tile,.contact-box,.rover-lab,.project-sheet,.sheet-text){background:var(--surface);color:var(--text)}
+:root[data-theme="light"] :is(#robot-stage,.rover-view){--subtle:#a6c2d4;--focus:#90fff0}
+:root[data-theme="light"] .btn-primary{color:#fff}
+:root[data-theme="light"] :is(.media-tag,.rover-view .rover-hint){color:#d1eef4}
+:root[data-theme="light"] .visual-fallback{color:#96eadf}
+@media(max-width:650px){
+  .timeline-item{grid-template-columns:1fr;gap:10px}
+  .nav-inner{gap:10px}
+  .nav-tools{margin-left:auto}
+  .nav-tools button{min-width:44px;min-height:44px}
+  .hero-identity h1{letter-spacing:-.06em}
+  .award{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.timeline{--timeline-progress:1!important}}
+</style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
@@ -364,7 +434,7 @@ main{position:relative;z-index:1}
 <header class="nav" id="topnav"><div class="wrap nav-inner">
 <a class="brand" href="#home">YS<i>.</i></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#recognition">Milestones</a><a href="#source-archive">Code</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="nav-cta" href="#contact">LET'S CONNECT ↗</a><button aria-label="Open menu" class="menu-btn" id="menuBtn" aria-controls="navlinks" aria-expanded="false">☰</button>
+<a class="nav-cta" href="#contact">LET'S CONNECT ↗</a><div class="nav-tools"><button type="button" id="themeToggle" aria-label="Switch color theme">◐</button><button type="button" id="commandToggle" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k">⌘ K</button><button aria-label="Open menu" class="menu-btn" id="menuBtn" aria-controls="navlinks" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="hero" id="home" style="border:0">
@@ -541,8 +611,42 @@ new ResizeObserver(resize).observe(host);
 </script>
 <script>
 const nav=document.getElementById('topnav'),navlinks=document.getElementById('navlinks'),menu=document.getElementById('menuBtn');
-menu.addEventListener('click',()=>navlinks.classList.toggle('open'));
-navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+function setMenu(open){
+  navlinks.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+menu.addEventListener('click',()=>setMenu(!navlinks.classList.contains('open')));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+menu.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
+const themeToggle=document.getElementById('themeToggle');
+function updateTheme(){
+  applyTheme();
+  const light=document.documentElement.dataset.theme==='light';
+  themeToggle.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  themeToggle.textContent=light?'☾':'☀';
+}
+themeToggle.addEventListener('click',()=>{
+  themePreference=document.documentElement.dataset.theme==='light'?'dark':'light';
+  try { localStorage.setItem('portfolio-theme',themePreference); } catch {}
+  updateTheme();
+});
+systemTheme.addEventListener('change',updateTheme);
+updateTheme();
+const timeline=document.querySelector('.timeline');
+let timelineFrame=0;
+function updateTimeline(){
+  if(timelineFrame)return;
+  timelineFrame=requestAnimationFrame(()=>{
+    timelineFrame=0;
+    const {top,height}=timeline.getBoundingClientRect();
+    const progress=Math.min(1,Math.max(0,(innerHeight*.72-top)/Math.max(1,height)));
+    timeline.style.setProperty('--timeline-progress',progress);
+  });
+}
+addEventListener('scroll',updateTimeline,{passive:true});
+addEventListener('resize',updateTimeline);
+updateTimeline();
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const field=document.querySelector('.field-scene');
 const fieldRovers=[...field.querySelectorAll('.field-rover')];
