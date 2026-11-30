@@ -252,8 +252,8 @@ main{position:relative;z-index:1}
   box-shadow:inset 0 0 0 4px #020c1842;
 }
 .hero-portrait{
-  position:absolute;top:-23%;left:50%;translate:-50% 0;
-  width:214%;max-width:none;height:auto;aspect-ratio:auto;
+  position:absolute;top:-5%;left:50%;translate:-50% 0;transform:scaleX(-1);
+  width:158%;max-width:none;height:auto;aspect-ratio:auto;
   padding:0;border:0;border-radius:0;box-shadow:none;
 }
 .hero-identity h1{
@@ -293,6 +293,22 @@ main{position:relative;z-index:1}
 .field-rover{filter:drop-shadow(0 0 14px color-mix(in srgb,currentColor 52%,transparent))}
 .field-beam{opacity:.52}
 .field-scene.is-driving .field-beam{opacity:.76}
+.field-ripples{position:absolute;inset:0;pointer-events:none}
+.field-ripple{
+  position:absolute;left:0;top:0;width:150px;aspect-ratio:1;border-radius:50%;
+  border:1px solid #8fffe8;box-shadow:0 0 14px #57f4dd67,inset 0 0 14px #57f4dd55;
+  background:radial-gradient(circle,transparent 49%,#52cde32e 63%,transparent 71%);
+  opacity:0;translate:-50% -50%;
+}
+.field-ripple::after{content:"";position:absolute;inset:12px;border:1px solid #72cfff65;border-radius:inherit}
+.field-motion-button{
+  position:fixed;z-index:49;bottom:20px;left:22px;
+  min-height:38px;padding:7px 11px;border-radius:8px;border:1px solid #82e8d54d;
+  background:#07121a;color:#b9e7e5;font:10px "DM Mono",monospace;cursor:pointer;
+}
+.field-motion-button:hover,.field-motion-button:focus-visible{border-color:#93ffe6;color:#efffff}
+.field-motion-button[hidden]{display:none}
+@media(max-width:650px){.field-motion-button{bottom:10px;left:10px;font-size:9px}}
 #projects .filter{min-height:42px}
 #projects .project{border-radius:16px;overflow:hidden}
 #projects .project[data-project-id="mobile-robot"] .project-media{
@@ -333,7 +349,9 @@ main{position:relative;z-index:1}
   <div class="field-track"></div>
   <div class="field-rover"><div class="field-trail"></div><div class="field-wheels"></div><div class="field-rover-chassis"></div><div class="field-beam"></div></div>
   <div class="field-rover field-rover--scout"><div class="field-trail"></div><div class="field-wheels"></div><div class="field-rover-chassis"></div><div class="field-beam"></div></div>
+  <div class="field-ripples"></div>
 </div>
+<button class="field-motion-button" type="button" hidden>Pause background</button>
 <div id="sectionMarker">ENGINEERING PORTFOLIO</div><div id="progress"></div>
 <header class="nav" id="topnav"><div class="wrap nav-inner">
 <a class="brand" href="#home">YS<i>.</i></a>
@@ -345,7 +363,7 @@ main{position:relative;z-index:1}
 <div class="wrap" style="display:contents">
 <div class="hero-copy-wrap">
 <div class="hero-identity">
-<div class="hero-portrait-frame"><img class="hero-portrait" src="assets/youssef-portrait.jpg" alt="Portrait of Youssef Sameh Samir" width="1267" height="1800" fetchpriority="high"/></div>
+<div class="hero-portrait-frame"><img class="hero-portrait" src="assets/innovatronics-portrait.jpg" alt="Youssef Sameh Samir wearing his Innovatronics team shirt" width="3024" height="4032" fetchpriority="high"/></div>
 <div><h1>Youssef Sameh<br/><span>Samir</span></h1><p class="hero-tagline">Robotics &amp; Embedded Systems</p></div>
 </div>
 <div class="eyebrow">Mechatronics Engineering · Cairo, Egypt</div>
@@ -521,6 +539,30 @@ navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlink
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const field=document.querySelector('.field-scene');
 const fieldRovers=[...field.querySelectorAll('.field-rover')];
+const fieldMotionButton=document.querySelector('.field-motion-button');
+const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+const rippleLayer=field.querySelector('.field-ripples');
+const ripples=Array.from({length:10},()=>{
+  const ring=document.createElement('span');
+  ring.className='field-ripple';
+  rippleLayer.append(ring);
+  return ring;
+});
+let rippleIndex=0;
+let previousRipple=null;
+let fieldPaused=false;
+addEventListener('pointermove',event=>{
+  if(fieldPaused || reducedMotion.matches || !finePointer.matches || event.pointerType!=='mouse')return;
+  const {clientX:x,clientY:y,timeStamp:time}=event;
+  if(previousRipple && (time-previousRipple.time<68 || Math.hypot(x-previousRipple.x,y-previousRipple.y)<25))return;
+  previousRipple={x,y,time};
+  const ring=ripples[rippleIndex++%ripples.length];
+  ring.getAnimations().forEach(animation=>animation.cancel());
+  ring.style.left=x+'px';
+  ring.style.top=y+'px';
+  ring.animate([{transform:'scale(.16)',opacity:.77},{transform:'scale(1.85)',opacity:0}],
+    {duration:680,easing:'cubic-bezier(.15,.55,.3,1)'});
+},{passive:true});
 let fieldFrame=0;
 let lastFieldTime=0;
 let lastFieldScroll=scrollY;
@@ -550,8 +592,20 @@ function syncFieldMotion(){
   cancelAnimationFrame(fieldFrame);
   lastFieldTime=0;
   lastFieldScroll=scrollY;
-  if(!reducedMotion.matches && !document.hidden)fieldFrame=requestAnimationFrame(paintField);
+  fieldMotionButton.hidden=reducedMotion.matches;
+  fieldMotionButton.textContent=fieldPaused?'Resume background':'Pause background';
+  if(!fieldPaused && !reducedMotion.matches && !document.hidden){
+    fieldFrame=requestAnimationFrame(paintField);
+    return;
+  }
+  field.classList.remove('is-driving');
+  previousRipple=null;
+  ripples.forEach(ring=>ring.getAnimations().forEach(animation=>animation.cancel()));
 }
+fieldMotionButton.addEventListener('click',()=>{
+  fieldPaused=!fieldPaused;
+  syncFieldMotion();
+});
 reducedMotion.addEventListener('change',syncFieldMotion);
 document.addEventListener('visibilitychange',syncFieldMotion);
 syncFieldMotion();
