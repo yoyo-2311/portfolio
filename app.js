@@ -34,3 +34,10 @@ document.querySelectorAll('.firmware-demo').forEach(demo=>{
   slider.addEventListener('input',()=>{pulse=true;render()});if(!reduced)setInterval(()=>{if(+slider.value<=5){pulse=!pulse;render()}},200);render();
  }
 });
+
+// Keep the mobile overview scannable, and never autoplay presentation audio.
+if(matchMedia('(max-width:760px)').matches){document.querySelectorAll('.coursework-fold,.credential-fold').forEach(d=>d.open=false)}
+document.querySelectorAll('video[data-preview]').forEach(v=>{
+ if(reduced||navigator.connection?.saveData){v.removeAttribute('autoplay');v.pause();return}
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.35}).observe(v)}
+});
