@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root {
   color-scheme:dark;
   --bg:#090e12;
@@ -1960,7 +1961,7 @@ nav {
 
 
 /* V14 — typography refresh: editorial display + highly readable body */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 :root {
   --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
   --font-body: 'Manrope', 'Segoe UI', sans-serif;
@@ -1977,3 +1978,7 @@ small, .kicker, .arrow, .screen-caption, time, .axis { font-family: var(--mono);
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Direct project links: wrap on small screens. */
+.card-repo,.cert-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.card-repo .repo-link,.cert-links .repo-link{white-space:normal;min-height:42px}.case-block[id]{scroll-margin-top:100px}.video-grid figure .repo-link{margin-top:8px}
