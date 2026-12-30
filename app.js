@@ -27,13 +27,12 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: .06, rootMargin: '0px 0px -12px 0px' });
+    }, { threshold: .08, rootMargin: '0px 0px -7% 0px' });
     document.querySelectorAll('.reveal').forEach((element, i) => {
-      if (element.getBoundingClientRect().top > innerHeight - 30) {
-        element.classList.add('pending');
-        element.style.setProperty('--stagger', (i % 3 * 45) + 'ms');
-        observer.observe(element);
-      }
+      element.classList.add('pending');
+      const siblingIndex = [...(element.parentElement?.children || [])].indexOf(element);
+      element.style.setProperty('--stagger', Math.min(siblingIndex, 5) * 75 + 'ms');
+      observer.observe(element);
     });
   }
 
