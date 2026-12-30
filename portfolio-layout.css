@@ -52,3 +52,69 @@ main:has(#work)>.compact-section .section-head{margin-bottom:20px}
  .js .reveal.pending.visible,.js .reveal.pending:focus-within{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){body>main,.js .reveal.pending{opacity:1;transform:none;animation:none;transition:none}}
+
+
+/* V14 — cinematic, scroll-led portfolio motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  body > main { animation: portfolio-arrive .85s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes portfolio-arrive {
+    from { opacity: .45; transform: translate3d(0,18px,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  .js .reveal.pending {
+    opacity: 0;
+    transform: translate3d(0,42px,0) scale(.985);
+    filter: blur(5px);
+    transition:
+      opacity .85s cubic-bezier(.16,1,.3,1),
+      transform .9s cubic-bezier(.16,1,.3,1),
+      filter .85s cubic-bezier(.16,1,.3,1);
+    transition-delay: var(--stagger, 0ms);
+    will-change: opacity, transform, filter;
+  }
+  .js .reveal.pending.visible,
+  .js .reveal.pending:focus-within {
+    opacity: 1;
+    transform: translate3d(0,0,0) scale(1);
+    filter: blur(0);
+  }
+  .js .reveal.pending.visible { will-change: auto; }
+  .section-head.reveal.pending { transform: translate3d(0,34px,0); }
+  .cards .card.reveal.pending,
+  .compact-grid .compact-project.reveal.pending {
+    transform: translate3d(0,48px,0) scale(.975);
+  }
+  .feature.reveal.pending { transform: translate3d(0,52px,0) scale(.985); }
+  .hero-copy > * { animation: hero-copy-in .8s cubic-bezier(.16,1,.3,1) both; }
+  .hero-copy > *:nth-child(1) { animation-delay: .08s; }
+  .hero-copy > *:nth-child(2) { animation-delay: .16s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .24s; }
+  .hero-copy > *:nth-child(4) { animation-delay: .32s; }
+  .hero-copy > *:nth-child(5) { animation-delay: .4s; }
+  @keyframes hero-copy-in {
+    from { opacity: 0; transform: translate3d(0,24px,0); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  .card, .compact-project, .feature, .case-block, .certificate {
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .45s ease;
+  }
+  .card:hover, .compact-project:hover, .certificate:hover {
+    transform: translate3d(0,-7px,0);
+    box-shadow: 0 18px 42px #0005;
+  }
+  .card img, .feature-img img, .case-cover img, .gallery img {
+    transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .7s ease;
+  }
+  .card:hover img, .feature:hover .feature-img img { transform: scale(1.035); }
+  header nav a { transition: color .25s ease, opacity .25s ease, transform .25s ease; }
+  header nav a:hover { transform: translateY(-2px); }
+  #progress { transition: width .12s linear; box-shadow: 0 0 12px #b9f87580; }
+  .hero-visual { transform: translate3d(0,var(--hero-y,0),0); transition: transform .18s linear; }
+  .case-block.reveal.pending { transform: translate3d(0,38px,0) scale(.99); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal.pending, .js .reveal.pending.visible,
+  body > main, .hero-copy > * { animation: none !important; transition: none !important; filter: none !important; transform: none !important; opacity: 1 !important; }
+}
