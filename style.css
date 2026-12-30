@@ -1982,3 +1982,5 @@ small, .kicker, .arrow, .screen-caption, time, .axis { font-family: var(--mono);
 
 /* Direct project links: wrap on small screens. */
 .card-repo,.cert-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.card-repo .repo-link,.cert-links .repo-link{white-space:normal;min-height:42px}.case-block[id]{scroll-margin-top:100px}.video-grid figure .repo-link{margin-top:8px}
+
+#project-videos{scroll-margin-top:110px} .replay-grid{margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))} .replay-grid video{max-height:350px} @media(max-width:760px){.replay-grid{grid-template-columns:1fr}}
