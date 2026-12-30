@@ -1957,3 +1957,23 @@ nav {
     margin-top:12px
   }
 }
+
+
+/* V14 — typography refresh: editorial display + highly readable body */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+  --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+body { font-family: var(--font-body); letter-spacing: -.012em; }
+h1, h2, h3, .brand { font-family: var(--font-display); }
+h1, h2 { letter-spacing: -.055em; }
+h3 { letter-spacing: -.035em; }
+p { letter-spacing: -.008em; }
+button, input, summary, .primary, .secondary { font-family: var(--font-body); }
+small, .kicker, .arrow, .screen-caption, time, .axis { font-family: var(--mono); }
+.hero-copy .intro, .case .intro { max-width: 62ch; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
