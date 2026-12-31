@@ -26,6 +26,7 @@ main:has(#work)>.compact-section .section-head{margin-bottom:20px}
 #work .feature-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #work .feature h2{font-size:clamp(32px,4.25vw,64px);line-height:1.05}
 #work .card .thumb{height:clamp(160px,16vw,230px)}
+#work .card a[href="medical-robot.html"] .thumb img{object-position:center 30%}
 #work .card .card-inner{padding:17px}
 #work .card .card-repo{padding:0 17px 14px}
 #work .more-work{margin-top:22px}

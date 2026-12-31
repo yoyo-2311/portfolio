@@ -29,9 +29,9 @@ document.querySelectorAll('.cad-lab').forEach(lab=>{
    lab.querySelectorAll('[data-orbit]').forEach(b=>b.onclick=()=>{yaw+=Number(b.dataset.orbit);request()});lab.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{zoom=Math.max(.55,Math.min(2.1,zoom*Number(b.dataset.zoom)));request()});
    canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch=Math.max(.12,Math.min(1.4,pitch+(drag[1]-e.clientY)*.009));drag=[e.clientX,e.clientY];request()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));
    canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')yaw-=.15;if(e.key==='ArrowRight')yaw+=.15;if(e.key==='ArrowUp')pitch=Math.min(1.4,pitch+.1);if(e.key==='ArrowDown')pitch=Math.max(.12,pitch-.1);request()}});
-   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback.hidden=false;canvas.hidden=true;status.textContent='Graphics context lost. Reload to restore interactive CAD.'});
-   canvas.hidden=false;fallback.hidden=true;status.textContent='Original CAD · bench preview profile';lab.querySelector('.cad-controls').removeAttribute('inert');sliders();new ResizeObserver(request).observe(canvas);request();
-  }catch(e){status.textContent='Static CAD preview · interactive graphics unavailable';canvas.hidden=true;fallback.hidden=false;lab.querySelector('.cad-controls').setAttribute('inert','');console.warn(e)}
+   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback.hidden=false;canvas.hidden=true;status.hidden=false;status.textContent='Graphics context lost. Reload to restore interactive CAD.'});
+   canvas.hidden=false;fallback.hidden=true;status.textContent='';status.hidden=true;lab.querySelector('.cad-controls').removeAttribute('inert');sliders();new ResizeObserver(request).observe(canvas);request();
+  }catch(e){status.hidden=false;status.textContent='Static CAD preview · interactive graphics unavailable';canvas.hidden=true;fallback.hidden=false;lab.querySelector('.cad-controls').setAttribute('inert','');console.warn(e)}
  }
  if('IntersectionObserver' in window){let ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();setup()}},{rootMargin:'350px'});ob.observe(lab)}else setup();
 });
